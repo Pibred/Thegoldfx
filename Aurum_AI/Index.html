@@ -1,0 +1,2144 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheGoldFX — Software House | Aurum AI</title>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1575808877491592');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1575808877491592&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel Code -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#0A0907;
+  --bg-alt:#0F0D0A;
+  --card:#16130F;
+  --card-2:#12100C;
+  --gold:#E2C06E;
+  --gold-deep:#C9A24B;
+  --gold-bright:#F2D78E;
+  --text:#F3EDE1;
+  --muted:#B4AA98;
+  --dim:#8A8170;
+  --border:rgba(232,212,160,0.12);
+  --border-gold:rgba(212,175,90,0.42);
+  --danger:#E0735A;
+  --danger-soft:#EE9A84;
+  --success:#8FD9A8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter Tight',system-ui,sans-serif;
+  font-size:18px;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--gold);transition:color .2s ease}
+a:hover{color:var(--gold-bright)}
+.h{font-family:'Space Grotesk',system-ui,sans-serif}
+.num{font-variant-numeric:tabular-nums}
+
+/* ============ TOPBAR STICKY CON CTA SEMPRE VISIBILE IN ALTO A DESTRA ============ */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:95;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  background:rgba(10,9,7,0.86);
+  border-bottom:1px solid rgba(226,192,110,0.16);
+  box-shadow:0 10px 30px -18px rgba(0,0,0,0.9);
+}
+.topbar-in{
+  max-width:1240px;
+  margin:0 auto;
+  padding:12px clamp(14px,4vw,48px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.brand-lockup{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+}
+.brand-name{
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-0.02em;
+  color:#FFFFFF;
+}
+.brand-name span{color:var(--gold)}
+.brand-tag{
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--gold);
+  padding:5px 14px;
+  border-radius:999px;
+  background:rgba(212,175,90,0.09);
+  border:1.5px solid #E2C06E;
+  box-shadow:0 0 18px -6px rgba(226,192,110,0.55);
+  white-space:nowrap;
+}
+.topbar-cta{
+  position:relative;
+  overflow:hidden;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:11px 20px;
+  border:0;
+  border-radius:999px;
+  background:linear-gradient(180deg,#E8CA7A,#C9A24B);
+  color:#1A1408;
+  cursor:pointer;
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:14.5px;
+  font-weight:700;
+  letter-spacing:-0.01em;
+  white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.55),0 10px 28px -8px rgba(212,175,90,0.75);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s ease,box-shadow .22s ease;
+}
+.topbar-cta:hover{
+  filter:brightness(1.07);
+  transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.65),0 14px 32px -8px rgba(212,175,90,0.9);
+}
+.live-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#157F3D;
+  box-shadow:0 0 0 3px rgba(21,127,61,0.28);
+  flex:none;
+  animation:livePulse 2.2s ease-in-out infinite;
+}
+@keyframes livePulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 3px rgba(21,127,61,0.28)}
+  50%{transform:scale(1.15);box-shadow:0 0 0 6px rgba(21,127,61,0.10)}
+}
+
+/* ============ TRUST BAR ISTITUZIONALE ============ */
+.trust-bar{
+  background:#110F0B;
+  border-bottom:1px solid rgba(232,212,160,0.10);
+}
+.trust-bar-in{
+  max-width:1240px;
+  margin:0 auto;
+  padding:16px clamp(16px,4vw,48px);
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px 20px;
+}
+.trust-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:14.5px;
+  line-height:1.35;
+  color:#D6CCBA;
+}
+.trust-ico{
+  flex:none;
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:rgba(212,175,90,0.10);
+  border:1px solid rgba(212,175,90,0.28);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ============ TYPOGRAPHY & BADGES ============ */
+.eyebrow{
+  margin:0;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.eyebrow::before{
+  content:"";
+  width:22px;
+  height:2px;
+  border-radius:2px;
+  background:#D4AF5A;
+}
+
+/* ============ CTA VARIANTS (TUTTI APRONO IL MODALE EMAIL) ============ */
+.cta{
+  position:relative;
+  overflow:hidden;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  width:100%;
+  max-width:440px;
+  padding:17px 26px;
+  border:0;
+  border-radius:16px;
+  background:linear-gradient(180deg,#E8CA7A,#C9A24B);
+  color:#1A1408;
+  text-decoration:none;
+  cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.55),0 0 0 1px rgba(255,220,140,0.35),0 18px 50px -14px rgba(212,175,90,0.75);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),filter .24s ease,box-shadow .24s ease;
+  font-family:inherit;
+}
+.cta::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:65%;
+  height:100%;
+  background:linear-gradient(110deg,transparent,rgba(255,255,255,0.42),transparent);
+  transform:skewX(-20deg);
+  animation:ctaSheen 4.5s infinite ease-in-out;
+}
+@keyframes ctaSheen{
+  0%,68%{left:-120%}
+  100%{left:150%}
+}
+.cta:hover{
+  color:#1A1408;
+  filter:brightness(1.06);
+  transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.65),0 0 0 1px rgba(255,220,140,0.5),0 24px 56px -12px rgba(212,175,90,0.9);
+}
+.cta:focus-visible,.cta-outline:focus-visible,.cta-pill:focus-visible,.topbar-cta:focus-visible{
+  outline:3px solid var(--text);
+  outline-offset:3px;
+}
+.cta-main{
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:18.5px;
+  line-height:1.25;
+  font-weight:700;
+  letter-spacing:-0.02em;
+}
+.cta-sub{
+  font-size:13px;
+  line-height:1.45;
+  font-weight:600;
+  color:#3D300F;
+}
+
+.cta-outline{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px 24px;
+  border-radius:16px;
+  background:rgba(212,175,90,0.08);
+  border:1.5px solid rgba(226,192,110,0.55);
+  color:#FFFFFF;
+  text-decoration:none;
+  cursor:pointer;
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:16.5px;
+  font-weight:700;
+  transition:background .22s ease,border-color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1);
+}
+.cta-outline:hover{
+  background:rgba(212,175,90,0.16);
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+
+.cta-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:14px 24px;
+  border:0;
+  border-radius:999px;
+  background:linear-gradient(180deg,#E8CA7A,#C9A24B);
+  color:#1A1408;
+  cursor:pointer;
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:15.5px;
+  font-weight:700;
+  box-shadow:0 12px 30px -10px rgba(212,175,90,0.65);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s ease;
+}
+.cta-pill:hover{filter:brightness(1.06);transform:translateY(-2px)}
+
+.cta-strip{
+  width:100%;
+  max-width:1040px;
+  margin:0 auto;
+  padding:24px 30px;
+  border-radius:20px;
+  background:linear-gradient(135deg,rgba(212,175,90,0.13),rgba(22,19,15,0.92) 60%);
+  border:1px solid rgba(212,175,90,0.34);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px 24px;
+}
+
+/* ============ CARDS & TECH BG ============ */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .32s ease,box-shadow .32s ease;
+}
+.card-hover:hover{
+  transform:translateY(-5px);
+  border-color:rgba(212,175,90,0.40);
+  box-shadow:0 28px 60px -30px rgba(0,0,0,0.9),0 0 32px -14px rgba(212,175,90,0.24);
+}
+.tech-grid{
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(212,175,90,0.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(212,175,90,0.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 75% 65% at 50% 25%,#000 35%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 25%,#000 35%,transparent 100%);
+  pointer-events:none;
+}
+
+/* ============ LINGOTTO D'ORO 3D INTERATTIVO A 360° (AURUM AI) ============ */
+.box-stage{
+  --bw:290px;
+  --bh:416px;
+  --bd:84px;
+  --bd-half:42px;
+  perspective:1500px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:34px 16px 24px;
+  position:relative;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+}
+.box-glow{
+  position:absolute;
+  width:360px;
+  height:360px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(242,208,107,0.34),rgba(212,175,90,0.12) 48%,transparent 72%);
+  filter:blur(22px);
+  pointer-events:none;
+  animation:pulseGlow 5s ease-in-out infinite;
+}
+@keyframes pulseGlow{
+  0%,100%{transform:scale(0.95);opacity:0.85}
+  50%{transform:scale(1.07);opacity:1}
+}
+.software-box{
+  position:relative;
+  width:var(--bw);
+  height:var(--bh);
+  transform-style:preserve-3d;
+  transform:rotateX(8deg) rotateY(-24deg);
+  cursor:grab;
+  will-change:transform;
+}
+.software-box.is-dragging{
+  cursor:grabbing;
+}
+
+.box-front,.box-back{
+  position:absolute;
+  inset:0;
+  border-radius:18px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  background:
+    repeating-linear-gradient(115deg,rgba(255,255,255,0.06) 0px,rgba(255,255,255,0.06) 1px,transparent 1px,transparent 4px),
+    linear-gradient(142deg,#FFF2B2 0%,#E8C35C 18%,#B8861E 45%,#F5DC84 72%,#9A6B11 100%);
+  border:2px solid #FFE89A;
+  box-shadow:
+    inset 0 2px 3px rgba(255,252,230,0.85),
+    inset 0 -3px 6px rgba(92,60,6,0.65),
+    inset 3px 0 6px rgba(255,244,195,0.55),
+    inset -3px 0 6px rgba(92,60,6,0.55),
+    0 28px 65px -18px rgba(0,0,0,0.92);
+  padding:22px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  overflow:hidden;
+}
+.box-front{
+  transform:translateZ(var(--bd-half));
+}
+.box-back{
+  transform:rotateY(180deg) translateZ(var(--bd-half));
+  justify-content:flex-start;
+  gap:14px;
+}
+.box-front::before,.box-back::before{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border-radius:12px;
+  border:1.5px solid rgba(94,61,5,0.42);
+  box-shadow:inset 0 1px 0 rgba(255,249,218,0.75),0 1px 0 rgba(255,249,218,0.65);
+  pointer-events:none;
+}
+.box-front::after,.box-back::after{
+  content:"";
+  position:absolute;
+  top:-40%;
+  left:-85%;
+  width:65%;
+  height:190%;
+  background:linear-gradient(105deg,transparent,rgba(255,253,235,0.38),transparent);
+  transform:rotate(18deg);
+  pointer-events:none;
+  animation:boxSheen 6s ease-in-out infinite;
+}
+@keyframes boxSheen{
+  0%,62%{left:-85%}
+  100%{left:150%}
+}
+
+.gold-emboss{
+  color:#2B1C03;
+  text-shadow:0 1px 0 rgba(255,246,204,0.75),0 -1px 1px rgba(72,46,4,0.35);
+}
+.gold-pill{
+  padding:3px 9px;
+  border-radius:999px;
+  background:rgba(43,28,3,0.12);
+  border:1px solid rgba(43,28,3,0.32);
+  box-shadow:inset 0 1px 2px rgba(43,28,3,0.2),0 1px 0 rgba(255,246,204,0.65);
+  color:#2B1C03;
+}
+
+.box-spine{
+  position:absolute;
+  top:0;
+  left:calc(var(--bd-half) * -1);
+  width:var(--bd);
+  height:100%;
+  background:linear-gradient(90deg,#8C5F0D 0%,#DFB54B 28%,#FFF0A8 50%,#C59326 75%,#7A5109 100%);
+  border:1px solid rgba(255,236,168,0.65);
+  transform:rotateY(-90deg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.box-spine span{
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:0.24em;
+  text-transform:uppercase;
+  color:#2B1C03;
+  text-shadow:0 1px 0 rgba(255,246,204,0.7);
+}
+.box-right{
+  position:absolute;
+  top:0;
+  right:calc(var(--bd-half) * -1);
+  width:var(--bd);
+  height:100%;
+  background:linear-gradient(90deg,#7A5109 0%,#C59326 30%,#F6DC84 55%,#B8861E 82%,#6D4707 100%);
+  border:1px solid rgba(255,236,168,0.55);
+  transform:rotateY(90deg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.box-right span{
+  writing-mode:vertical-rl;
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:#2B1C03;
+  text-shadow:0 1px 0 rgba(255,246,204,0.65);
+}
+.box-top{
+  position:absolute;
+  left:0;
+  top:calc(var(--bd-half) * -1);
+  width:100%;
+  height:var(--bd);
+  background:linear-gradient(180deg,#FFF3B5 0%,#E5BE56 48%,#A87917 100%);
+  border:1px solid rgba(255,240,180,0.7);
+  transform:rotateX(90deg);
+}
+.box-bottom{
+  position:absolute;
+  left:0;
+  bottom:calc(var(--bd-half) * -1);
+  width:100%;
+  height:var(--bd);
+  background:linear-gradient(180deg,#7A5109 0%,#B8861E 60%,#E0B74F 100%);
+  border:1px solid rgba(255,232,154,0.45);
+  transform:rotateX(-90deg);
+}
+
+.box-logo-wrap{
+  width:166px;
+  height:166px;
+  border-radius:50%;
+  padding:5px;
+  background:linear-gradient(145deg,#FFF6C8,#8E610E,#F3D87D);
+  box-shadow:
+    0 12px 24px -8px rgba(43,28,3,0.65),
+    0 -2px 4px rgba(255,250,220,0.75),
+    inset 0 2px 3px rgba(255,255,255,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.box-logo-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+  background:#07090E;
+}
+.back-spec{
+  width:100%;
+  padding:8px 11px;
+  border-radius:10px;
+  background:rgba(43,28,3,0.10);
+  border:1px solid rgba(43,28,3,0.22);
+  box-shadow:inset 0 1px 2px rgba(43,28,3,0.14),0 1px 0 rgba(255,248,215,0.55);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+}
+.box-shadow-floor{
+  width:250px;
+  height:28px;
+  margin-top:34px;
+  border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,0.9),rgba(212,175,90,0.22) 55%,transparent 100%);
+  filter:blur(7px);
+}
+
+/* ============ ANIMAZIONI GRAFICI SVG ============ */
+.chart-line{
+  stroke-dasharray:600;
+  stroke-dashoffset:600;
+  transition:stroke-dashoffset 1.45s cubic-bezier(.22,.85,.32,1);
+}
+.in .chart-line{
+  stroke-dashoffset:0;
+}
+.chart-area{
+  opacity:0;
+  transition:opacity 1.1s ease .35s;
+}
+.in .chart-area{
+  opacity:1;
+}
+.chart-bar{
+  transform-box:fill-box;
+  transform-origin:bottom center;
+  transform:scaleY(0);
+  transition:transform .85s cubic-bezier(.2,.85,.3,1);
+}
+.in .chart-bar{
+  transform:scaleY(1);
+}
+.in .chart-bar:nth-of-type(2){transition-delay:.06s}
+.in .chart-bar:nth-of-type(3){transition-delay:.12s}
+.in .chart-bar:nth-of-type(4){transition-delay:.18s}
+.in .chart-bar:nth-of-type(5){transition-delay:.24s}
+.in .chart-bar:nth-of-type(6){transition-delay:.30s}
+.in .chart-bar:nth-of-type(7){transition-delay:.36s}
+.in .chart-bar:nth-of-type(8){transition-delay:.42s}
+.in .chart-bar:nth-of-type(9){transition-delay:.48s}
+
+.flow-dash{
+  stroke-dasharray:5 5;
+  animation:flowMove 2.2s linear infinite;
+}
+@keyframes flowMove{
+  to{stroke-dashoffset:-20}
+}
+.ai-node-pulse{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:aiPulse 2.8s ease-in-out infinite;
+}
+@keyframes aiPulse{
+  0%,100%{transform:scale(1);opacity:.9}
+  50%{transform:scale(1.07);opacity:1}
+}
+
+/* ============ 3 PILASTRI DELLO STORICO ============ */
+.pillar-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  align-self:flex-start;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  background:rgba(212,175,90,0.13);
+  border:1px solid rgba(226,192,110,0.42);
+  color:#E2C06E;
+}
+.pillar-chart-box{
+  padding:14px 16px 10px;
+  border-radius:14px;
+  background:#0E0C09;
+  border:1px solid rgba(232,212,160,0.10);
+}
+
+/* ============ SEZIONE PROP FIRM ============ */
+.prop-grid{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:28px;
+  align-items:center;
+}
+.prop-metric-bar{
+  height:10px;
+  border-radius:999px;
+  background:rgba(232,212,160,0.10);
+  overflow:hidden;
+}
+.prop-metric-fill{
+  height:100%;
+  border-radius:999px;
+  transform-origin:left center;
+  transform:scaleX(0);
+  transition:transform 1.1s cubic-bezier(.2,.85,.3,1) .2s;
+}
+.in .prop-metric-fill{
+  transform:scaleX(1);
+}
+
+/* ============ GRIGLIA TESTIMONIANZE (4x2 DESKTOP / 1 COLONNA MOBILE) ============ */
+.testi-grid{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+  align-items:start;
+}
+.testi-shot{
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+}
+.testi-shot img{
+  width:100%;
+  height:auto;
+  display:block;
+}
+.blur-name{
+  position:absolute;
+  top:0.7%;
+  left:26%;
+  width:48%;
+  height:5.1%;
+  border-radius:999px;
+  background:rgba(245,245,245,0.45);
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+  pointer-events:none;
+}
+.blur-avatar{
+  position:absolute;
+  top:0.7%;
+  right:2.2%;
+  width:11.4%;
+  height:5.2%;
+  border-radius:50%;
+  background:rgba(245,245,245,0.45);
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+  pointer-events:none;
+}
+
+/* ============ PRICING / DOPPIO FUNNEL PARITARIO ============ */
+.plans-grid{
+  width:100%;
+  max-width:1080px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:24px;
+  align-items:stretch;
+}
+.plan-card{
+  position:relative;
+  padding:34px 30px 30px;
+  border-radius:24px;
+  background:linear-gradient(180deg,rgba(212,175,90,0.09) 0%,#16130F 34%,#14110D 100%);
+  border:1.5px solid rgba(226,192,110,0.42);
+  box-shadow:0 28px 70px -34px rgba(0,0,0,0.95);
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s ease,box-shadow .3s ease;
+}
+.plan-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(226,192,110,0.72);
+  box-shadow:0 32px 80px -30px rgba(212,175,90,0.22),0 24px 60px -30px rgba(0,0,0,0.95);
+}
+.plan-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  align-self:flex-start;
+  padding:6px 13px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  background:rgba(212,175,90,0.14);
+  border:1px solid rgba(226,192,110,0.45);
+  color:#E2C06E;
+}
+.plan-note{
+  padding:12px 14px;
+  border-radius:14px;
+  background:rgba(212,175,90,0.08);
+  border:1px solid rgba(212,175,90,0.24);
+  font-size:14.5px;
+  line-height:1.45;
+  color:#EFE6D2;
+}
+.plan-list{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  flex:1;
+}
+.plan-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:16px;
+  line-height:1.45;
+  color:#E7DFCF;
+}
+.plan-check{
+  flex:none;
+  width:22px;
+  height:22px;
+  margin-top:2px;
+  border-radius:50%;
+  background:rgba(212,175,90,0.18);
+  border:1px solid rgba(226,192,110,0.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ============ COMPARISON TABLE ============ */
+.cmp{
+  width:100%;
+  min-width:600px;
+  border-collapse:separate;
+  border-spacing:0;
+  overflow:clip;
+  border-radius:22px;
+  border:1px solid rgba(232,212,160,0.14);
+  box-shadow:0 40px 80px -40px rgba(0,0,0,0.9);
+}
+.cmp th,.cmp td{border-bottom:1px solid rgba(232,212,160,0.08);vertical-align:top}
+.cmp thead th{border-bottom:1px solid rgba(232,212,160,0.14)}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td:last-child{border-bottom:0}
+
+/* ============ MODAL EMAIL GATE & UNLOCKABLE BUTTON ============ */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(6,5,4,0.84);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .28s ease,visibility .28s ease;
+}
+.modal-backdrop.open{
+  opacity:1;
+  visibility:visible;
+}
+.modal-box{
+  position:relative;
+  width:100%;
+  max-width:510px;
+  max-height:92vh;
+  overflow-y:auto;
+  border-radius:24px;
+  background:linear-gradient(180deg,#1B1711 0%,#12100C 100%);
+  border:1.5px solid rgba(226,192,110,0.52);
+  box-shadow:0 36px 90px -20px rgba(0,0,0,0.95),0 0 50px -16px rgba(212,175,90,0.35);
+  padding:32px 28px 28px;
+  transform:translateY(18px) scale(0.97);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.modal-backdrop.open .modal-box{
+  transform:translateY(0) scale(1);
+}
+.modal-close{
+  position:absolute;
+  top:16px;
+  right:16px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid rgba(232,212,160,0.20);
+  background:rgba(255,255,255,0.04);
+  color:#D6CCBA;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:background .2s ease,color .2s ease;
+}
+.modal-close:hover{background:rgba(212,175,90,0.16);color:#FFFFFF}
+
+.guide-box{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px 16px;
+  border-radius:16px;
+  background:rgba(212,175,90,0.09);
+  border:1px solid rgba(212,175,90,0.28);
+}
+.modal-input{
+  width:100%;
+  padding:15px 16px;
+  border-radius:14px;
+  border:1.5px solid rgba(232,212,160,0.22);
+  background:#0B0A08;
+  color:#FFFFFF;
+  font-family:inherit;
+  font-size:16px;
+  outline:none;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.modal-input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(212,175,90,0.18);
+}
+.modal-input::placeholder{color:#7C7364}
+
+.unlock-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  padding:16px 20px;
+  border-radius:15px;
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:16.5px;
+  font-weight:700;
+  text-decoration:none;
+  text-align:center;
+  transition:all .35s ease;
+}
+.unlock-btn.is-locked{
+  background:rgba(255,255,255,0.04);
+  border:1.5px dashed rgba(232,212,160,0.25);
+  color:#7D7465;
+  pointer-events:none;
+  cursor:not-allowed;
+  user-select:none;
+}
+.unlock-btn.is-unlocked{
+  background:linear-gradient(180deg,#8FD9A8,#55B47A);
+  border:1.5px solid #A7E7BC;
+  color:#081B0F;
+  pointer-events:auto;
+  cursor:pointer;
+  box-shadow:0 16px 40px -12px rgba(110,200,140,0.65);
+  animation:unlockPop .45s cubic-bezier(.2,.9,.3,1.2);
+}
+.unlock-btn.is-unlocked:hover{
+  color:#081B0F;
+  filter:brightness(1.06);
+  transform:translateY(-2px);
+}
+@keyframes unlockPop{
+  0%{transform:scale(0.95);opacity:0.7}
+  60%{transform:scale(1.03);opacity:1}
+  100%{transform:scale(1)}
+}
+
+/* ============ SCROLL REVEAL & PULSE ============ */
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1);
+}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.08s}
+.reveal-d2{transition-delay:.16s}
+
+.play-pulse{
+  animation:playRing 2.6s ease-out infinite;
+}
+@keyframes playRing{
+  0%{box-shadow:0 0 0 0 rgba(212,175,90,0.55),0 0 40px -6px rgba(212,175,90,0.75)}
+  70%{box-shadow:0 0 0 18px rgba(212,175,90,0),0 0 40px -6px rgba(212,175,90,0.75)}
+  100%{box-shadow:0 0 0 0 rgba(212,175,90,0),0 0 40px -6px rgba(212,175,90,0.75)}
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 960px){
+  .testi-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media (max-width: 760px){
+  .topbar-in{padding:10px 12px;gap:8px}
+  .brand-lockup{gap:8px}
+  .brand-name{font-size:17px}
+  .brand-tag{font-size:9.5px;padding:4px 9px;letter-spacing:0.11em}
+  .topbar-cta{padding:9px 12px;font-size:12px;gap:6px}
+  .lp-hero{padding:26px 16px 48px !important}
+  .lp-hero-row{flex-direction:column !important;align-items:stretch !important;gap:0 !important}
+  .lp-hero-text{display:contents !important}
+  .lp-hero-eyebrow{order:0;margin-bottom:10px !important}
+  .lp-h1{order:1;font-size:33px !important;line-height:1.08 !important}
+  .lp-sub{order:2;font-size:17px !important;margin-top:14px !important}
+  .lp-vsl{order:3;margin-top:24px;width:100% !important}
+  .lp-hero-actions{order:4;margin-top:24px !important;width:100%}
+  .lp-hero-proof{order:5;margin-top:16px !important}
+  .lp-sec{padding:56px 16px !important}
+  .box-stage{--bw:248px;--bh:358px;--bd:72px;--bd-half:36px}
+  .box-logo-wrap{width:138px;height:138px}
+  .cmp{min-width:0 !important}
+  .cmp th,.cmp td{padding:14px 9px !important}
+  .cmp-ico,.cmp-hico,.cmp-cap{display:none !important}
+  .cmp-name{font-size:17px !important}
+  .cmp-label{font-size:13px !important;line-height:1.25 !important}
+  .cmp-txt{font-size:14px !important;line-height:1.45 !important}
+  .cmp-big{font-size:24px !important}
+  .cmp td svg[width="20"],.cmp td svg[width="18"]{display:none !important}
+  .lp-steps-line{display:none !important}
+  .cta-strip{padding:20px 18px;text-align:center;justify-content:center}
+  .plan-card{padding:26px 20px}
+  .modal-box{padding:26px 20px 22px}
+}
+@media (max-width: 560px){
+  .testi-grid{
+    grid-template-columns:1fr;
+    max-width:390px;
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .chart-line{stroke-dashoffset:0;transition:none}
+  .chart-area{opacity:1;transition:none}
+  .chart-bar{transform:scaleY(1);transition:none}
+  .prop-metric-fill{transform:scaleX(1);transition:none}
+  .box-glow,.play-pulse,.cta::after,.box-front::after,.box-back::after,.flow-dash,.ai-node-pulse,.live-dot{animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="lp-wrap">
+
+<!-- ============ TOPBAR: THEGOLDFX + SOFTWARE HOUSE CERCHIATO IN ORO + CTA SEMPRE IN ALTO A DESTRA ============ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand-lockup" href="#top" aria-label="TheGoldFX Software House">
+      <span class="brand-name">TheGold<span>FX</span></span>
+      <span class="brand-tag">Software House</span>
+    </a>
+    <button type="button" class="topbar-cta open-access-modal" data-source="Topbar — Pulsante Fisso Alto Destra">
+      <span class="live-dot" aria-hidden="true"></span>
+      Sblocca l'accesso live →
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO CON VSL ORIZZONTALE 16:9 ============ -->
+<section id="top" style="position:relative;overflow:hidden;border-bottom:1px solid rgba(232,212,160,0.10)">
+  <div class="tech-grid" aria-hidden="true"></div>
+  <div aria-hidden="true" style="position:absolute;left:50%;top:-340px;transform:translateX(-50%);width:1400px;max-width:165%;height:880px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,175,90,0.22),rgba(212,175,90,0) 72%);pointer-events:none"></div>
+
+  <div class="lp-hero" style="position:relative;max-width:1240px;margin:0 auto;padding:52px clamp(16px,4vw,48px) 74px">
+    <div class="lp-hero-row" style="display:flex;flex-wrap:wrap;align-items:center;gap:38px 48px">
+
+      <div class="lp-hero-text" style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;align-items:flex-start">
+        <p class="eyebrow lp-hero-eyebrow" style="margin-bottom:16px">Software House • Sviluppatori &amp; Trader • XAU/USD</p>
+        <h1 class="lp-h1 h" style="margin:0;max-width:600px;font-weight:700;font-size:clamp(33px,4.2vw,54px);line-height:1.06;letter-spacing:-0.035em;color:#FFFFFF;text-wrap:balance">
+          Software di automazione sull'oro sviluppato da una vera <span style="color:#E2C06E">Software House</span>
+        </h1>
+        <p class="lp-sub" style="margin:20px 0 0;max-width:47ch;font-size:19px;line-height:1.55;font-weight:500;color:#D6CCBA">
+          <strong style="color:#FFFFFF">Aurum AI</strong> nasce dal nostro team di sviluppatori e trader <strong style="color:#FFFFFF">TheGoldFX</strong>. Nessuna griglia, nessuna martingala e nessun segnale manuale: scegli se provarlo tramite <strong style="color:#E2C06E">broker partner</strong> oppure attivare la <strong style="color:#E2C06E">licenza dedicata</strong>.
+        </p>
+
+        <div class="lp-hero-actions" style="margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;width:100%">
+          <button type="button" class="cta open-access-modal" data-source="Hero — Vedi Aurum AI in azione">
+            <span class="cta-main">Vedi Aurum AI in azione →</span>
+            <span class="cta-sub">Ricevi il Briefing Operativo Aurum AI e sblocca l'accesso</span>
+          </button>
+        </div>
+
+        <div class="lp-hero-proof" style="margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;font-size:15px;line-height:1.3;color:#B4AA98">
+          <span style="display:inline-flex;align-items:center;gap:10px">
+            <span style="width:30px;height:30px;border-radius:50%;background:rgba(212,175,90,0.14);border:1px solid rgba(212,175,90,0.35);display:flex;align-items:center;justify-content:center">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </span>
+            <span><strong style="color:#FFFFFF">Tracciamento Myfxbook</strong> verificato da ente terzo</span>
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:8px">
+            <span style="width:18px;height:18px;border-radius:5px;background:#D4AF5A;display:flex;align-items:center;justify-content:center">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            </span>
+            Capitale sempre sotto il tuo esclusivo controllo
+          </span>
+        </div>
+      </div>
+
+      <!-- VSL ORIZZONTALE 16:9 -->
+      <div class="lp-vsl" style="flex:1.08 1 480px;min-width:0;display:flex;justify-content:center">
+        <!-- VSL ORIZZONTALE: sostituire anteprima + bottone con il player video reale (16:9) -->
+        <div class="lp-vsl-frame" id="vsl" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;border:1.5px solid rgba(212,175,90,0.42);box-shadow:0 28px 80px -20px rgba(0,0,0,0.9),0 0 70px -22px rgba(212,175,90,0.45)">
+          <img src="assets/vsl-anteprima.jpg" alt="Anteprima della presentazione di Aurum AI" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block">
+          <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,0.18),rgba(10,9,7,0.62))"></div>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+            <button type="button" aria-label="Guarda la presentazione con l'audio" class="play-pulse" style="width:74px;height:74px;border-radius:50%;border:0;background:linear-gradient(180deg,#E6C674,#C9A24B);color:#1A1408;display:flex;align-items:center;justify-content:center;cursor:pointer">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-left:4px"><path d="M6 4.5v15l14-7.5z"></path></svg>
+            </button>
+            <span class="h" style="font-size:13px;line-height:1.4;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 1px 8px rgba(0,0,0,0.8)">Guarda la demo operativa (con audio)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ BARRA GARANZIE DI SICUREZZA & AUTOREVOLEZZA ============ -->
+<div class="trust-bar">
+  <div class="trust-bar-in">
+    <div class="trust-item">
+      <span class="trust-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
+      <span><strong style="color:#FFFFFF;display:block">Zero custodia fondi</strong>I fondi restano sempre sul tuo conto broker personale</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+      <span><strong style="color:#FFFFFF;display:block">Storico verificabile</strong>Conto pubblico collegato a Myfxbook</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+      <span><strong style="color:#FFFFFF;display:block">Sviluppatori &amp; Trader dal 2020</strong>Codice proprietario mantenuto dal nostro team</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13a9 9 0 0 1 18 0"></path><path d="M3 13v4a2 2 0 0 0 2 2h2v-6H3"></path><path d="M21 13v4a2 2 0 0 1-2 2h-2v-6h4"></path></svg></span>
+      <span><strong style="color:#FFFFFF;display:block">Supporto Tecnico 7/7</strong>Assistenza dedicata per ogni fase di attivazione</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SOFTWARE HOUSE & LINGOTTO D'ORO 3D INTERATTIVO AURUM AI ============ -->
+<section id="software" class="lp-sec" style="position:relative;padding:96px clamp(16px,4vw,48px);overflow:hidden">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:48px 64px">
+
+    <!-- LINGOTTO D'ORO 3D INTERATTIVO A 360° -->
+    <div class="reveal" style="flex:0.95 1 360px;min-width:0">
+      <div class="box-stage" id="aurumStage">
+        <div class="box-glow" aria-hidden="true"></div>
+        <div class="software-box" id="aurumBox" aria-label="Lingotto 3D ufficiale del software Aurum AI">
+          <div class="box-top" aria-hidden="true"></div>
+          <div class="box-bottom" aria-hidden="true"></div>
+          <div class="box-spine" aria-hidden="true"><span>AURUM AI • FINE GOLD 999.9</span></div>
+          <div class="box-right" aria-hidden="true"><span>THEGOLDFX SOFTWARE HOUSE</span></div>
+
+          <!-- FRONTE DEL LINGOTTO -->
+          <div class="box-front">
+            <div class="gold-emboss" style="width:100%;display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:800;letter-spacing:0.15em;text-transform:uppercase">
+              <span>THEGOLDFX LAB</span>
+              <span class="gold-pill">MT4 / MT5</span>
+            </div>
+
+            <div class="box-logo-wrap">
+              <img src="assets/logo-aurum-ai.jpg" alt="Logo ufficiale Aurum AI — TheGoldFX EA" draggable="false">
+            </div>
+
+            <div class="gold-emboss" style="text-align:center;display:flex;flex-direction:column;gap:4px">
+              <span class="h" style="font-size:30px;font-weight:800;letter-spacing:0.05em;line-height:1">AURUM AI</span>
+              <span style="font-size:11.5px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase">AI Gold Trading System</span>
+            </div>
+
+            <div class="gold-emboss" style="width:100%;padding-top:10px;border-top:1px solid rgba(43,28,3,0.28);display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800">
+              <span>XAU/USD • 999.9</span>
+              <span>OFFICIAL EDITION</span>
+            </div>
+          </div>
+
+          <!-- RETRO DEL LINGOTTO (INFO RIASSUNTIVE) -->
+          <div class="box-back">
+            <div class="gold-emboss" style="width:100%;text-align:center;padding-bottom:10px;border-bottom:1px solid rgba(43,28,3,0.25)">
+              <span style="font-size:10px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;display:block">THEGOLDFX SOFTWARE HOUSE</span>
+              <span class="h" style="font-size:20px;font-weight:800;letter-spacing:0.03em">SPECIFICHE AURUM AI</span>
+            </div>
+
+            <div style="width:100%;display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center">
+              <div class="back-spec gold-emboss">
+                <span style="font-weight:600">Mercato</span>
+                <strong>Oro (XAU/USD)</strong>
+              </div>
+              <div class="back-spec gold-emboss">
+                <span style="font-weight:600">Piattaforme</span>
+                <strong>MT4 / MT5</strong>
+              </div>
+              <div class="back-spec gold-emboss">
+                <span style="font-weight:600">Motore</span>
+                <strong>Multi-Fattore AI</strong>
+              </div>
+              <div class="back-spec gold-emboss">
+                <span style="font-weight:600">Gestione Rischio</span>
+                <strong>SL &amp; TP Fissi</strong>
+              </div>
+              <div class="back-spec gold-emboss">
+                <span style="font-weight:600">Prop Firm</span>
+                <strong>Compatibile</strong>
+              </div>
+              <div class="back-spec gold-emboss">
+                <span style="font-weight:600">Accesso</span>
+                <strong>10% Profitti / 699€</strong>
+              </div>
+            </div>
+
+            <div class="gold-emboss" style="width:100%;padding-top:8px;border-top:1px solid rgba(43,28,3,0.25);display:flex;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase">
+              <span>DAL 2020</span>
+              <span>NO MARTINGALA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-shadow-floor" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- PRESENTAZIONE SOFTWARE HOUSE -->
+    <div class="reveal reveal-d1" style="flex:1.15 1 460px;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <p class="eyebrow">Software House • Sviluppo Proprietario</p>
+      <h2 class="h" style="margin:0;font-weight:700;font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-0.03em;color:#FFFFFF;text-wrap:balance">
+        Progettato, testato e mantenuto dal nostro <span style="color:#E2C06E">team di sviluppatori e trader</span>.
+      </h2>
+      <p style="margin:0;font-size:18px;line-height:1.6;color:#D6CCBA">
+        <strong style="color:#FFFFFF">TheGoldFX</strong> opera come software house dedicata all'automazione operativa sui mercati. Il nostro team di sviluppatori e trader unisce programmazione avanzata ed esperienza diretta sui mercati per aggiornare costantemente <strong style="color:#E2C06E">Aurum AI</strong> sull'oro (XAU/USD).
+      </p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:4px">
+        <div class="card card-hover" style="padding:18px 20px;display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#E2C06E">Codice Proprietario</span>
+          <span style="font-size:15.5px;color:#F3EDE1">Software sviluppato internamente, privo di logiche a martingala o griglia.</span>
+        </div>
+        <div class="card card-hover" style="padding:18px 20px;display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#E2C06E">Dati Verificabili</span>
+          <span style="font-size:15.5px;color:#F3EDE1">6 anni di stress-test, conti reali operativi e monitoraggio Myfxbook.</span>
+        </div>
+        <div class="card card-hover" style="padding:18px 20px;display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#E2C06E">Pronto per Prop Firm</span>
+          <span style="font-size:15.5px;color:#F3EDE1">Strutturato per rispettare i parametri di drawdown delle principali challenge.</span>
+        </div>
+        <div class="card card-hover" style="padding:18px 20px;display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#E2C06E">Doppia Formula</span>
+          <span style="font-size:15.5px;color:#F3EDE1">Accesso tramite broker partner per provare il sistema oppure licenza dedicata.</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:8px">
+        <button type="button" class="cta-outline open-access-modal" data-source="Sezione Software House — Opzioni di prova">
+          Richiedi accesso e opzioni di prova →
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ COME OPERA AURUM AI (ANALISI MULTI-FATTORE + SINTESI AI + GESTIONE RISCHIO) ============ -->
+<section id="come-funziona" class="lp-sec" style="background:var(--bg-alt);border-top:1px solid rgba(232,212,160,0.08);border-bottom:1px solid rgba(232,212,160,0.08);padding:88px clamp(16px,4vw,48px)">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px">
+      <p class="eyebrow">Motore Multi-Fattore</p>
+      <h2 class="h" style="margin:0;font-weight:700;font-size:clamp(28px,3.2vw,42px);line-height:1.1;letter-spacing:-0.03em;color:#FFFFFF">Come elabora il mercato <span style="color:#E2C06E">Aurum AI</span></h2>
+    </div>
+
+    <div style="position:relative">
+      <div class="lp-steps-line" aria-hidden="true" style="position:absolute;left:16.6%;right:16.6%;top:27px;height:2px;background:linear-gradient(90deg,rgba(212,175,90,0.15),#D4AF5A 50%,rgba(212,175,90,0.15))"></div>
+      <ol style="position:relative;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;align-items:stretch">
+
+        <!-- PASSO 1 -->
+        <li class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:18px">
+          <span class="h num" style="width:56px;height:56px;border-radius:50%;background:#0F0D0A;border:2px solid #D4AF5A;box-shadow:0 0 0 6px #0F0D0A,0 0 30px -4px rgba(212,175,90,0.6);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#E2C06E">1</span>
+          <div class="card card-hover" style="flex:1;width:100%;overflow:hidden;display:flex;flex-direction:column">
+            <div style="padding:18px 18px 10px;background:linear-gradient(180deg,rgba(212,175,90,0.07),rgba(212,175,90,0));border-bottom:1px solid rgba(232,212,160,0.08)">
+              <svg viewBox="0 0 280 120" width="100%" aria-hidden="true" style="display:block;height:auto">
+                <rect x="8" y="12" width="76" height="24" rx="8" fill="rgba(212,175,90,0.12)" stroke="rgba(226,192,110,0.45)"></rect>
+                <text x="46" y="28" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="700" fill="#E2C06E">Multi-TF</text>
+                <polyline class="chart-line" points="96,24 128,18 162,28 198,16 234,24 270,18" fill="none" stroke="#E2C06E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+                <rect x="8" y="48" width="76" height="24" rx="8" fill="rgba(143,217,168,0.12)" stroke="rgba(143,217,168,0.4)"></rect>
+                <text x="46" y="64" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="700" fill="#8FD9A8">Indicatori</text>
+                <polyline class="chart-line" points="96,62 126,54 158,64 192,52 228,60 270,50" fill="none" stroke="#8FD9A8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+                <rect x="8" y="84" width="76" height="24" rx="8" fill="rgba(159,183,232,0.12)" stroke="rgba(159,183,232,0.4)"></rect>
+                <text x="46" y="100" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="700" fill="#B5C8F0">Filtri</text>
+                <line class="flow-dash" x1="96" y1="96" x2="270" y2="96" stroke="rgba(181,200,240,0.45)" stroke-width="2"></line>
+                <circle cx="142" cy="96" r="4" fill="#B5C8F0"></circle>
+                <circle cx="204" cy="96" r="4" fill="#B5C8F0"></circle>
+                <circle cx="252" cy="96" r="4.5" fill="#E2C06E"></circle>
+              </svg>
+            </div>
+            <div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:12.5px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#E2C06E">Analisi Multi-Fattore</span>
+              <p style="margin:0;font-size:17.5px;line-height:1.55;color:#F3EDE1">Il software monitora in parallelo diversi fattori di mercato, incrociando grafici su più timeframe, indicatori tecnici e filtri di volatilità sull'oro.</p>
+            </div>
+          </div>
+        </li>
+
+        <!-- PASSO 2 -->
+        <li class="reveal reveal-d1" style="display:flex;flex-direction:column;align-items:center;gap:18px">
+          <span class="h num" style="width:56px;height:56px;border-radius:50%;background:#0F0D0A;border:2px solid #D4AF5A;box-shadow:0 0 0 6px #0F0D0A,0 0 30px -4px rgba(212,175,90,0.6);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#E2C06E">2</span>
+          <div class="card card-hover" style="flex:1;width:100%;overflow:hidden;display:flex;flex-direction:column">
+            <div style="padding:18px 18px 10px;background:linear-gradient(180deg,rgba(212,175,90,0.07),rgba(212,175,90,0));border-bottom:1px solid rgba(232,212,160,0.08)">
+              <svg viewBox="0 0 280 120" width="100%" aria-hidden="true" style="display:block;height:auto">
+                <path class="flow-dash" d="M16 24 C66 24, 86 58, 122 60" fill="none" stroke="rgba(226,192,110,0.65)" stroke-width="2"></path>
+                <path class="flow-dash" d="M16 60 L122 60" fill="none" stroke="rgba(143,217,168,0.65)" stroke-width="2"></path>
+                <path class="flow-dash" d="M16 96 C66 96, 86 62, 122 60" fill="none" stroke="rgba(181,200,240,0.65)" stroke-width="2"></path>
+                <circle cx="16" cy="24" r="4" fill="#E2C06E"></circle>
+                <circle cx="16" cy="60" r="4" fill="#8FD9A8"></circle>
+                <circle cx="16" cy="96" r="4" fill="#B5C8F0"></circle>
+                <circle class="ai-node-pulse" cx="144" cy="60" r="24" fill="rgba(212,175,90,0.18)" stroke="#E2C06E" stroke-width="2.2"></circle>
+                <text x="144" y="65" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">AI</text>
+                <line class="chart-line" x1="168" y1="60" x2="218" y2="60" stroke="#8FD9A8" stroke-width="2.6"></line>
+                <rect x="218" y="44" width="54" height="32" rx="10" fill="rgba(143,217,168,0.16)" stroke="#8FD9A8" stroke-width="1.6"></rect>
+                <text x="245" y="64" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="700" fill="#8FD9A8">ENTRY</text>
+              </svg>
+            </div>
+            <div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:12.5px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#E2C06E">Sintesi AI Selettiva</span>
+              <p style="margin:0;font-size:17.5px;line-height:1.55;color:#F3EDE1">Grazie all'intelligenza artificiale, Aurum AI mette insieme tutte le conferme raccolte, scarta i falsi segnali e apre l'operazione solo nel momento corretto.</p>
+            </div>
+          </div>
+        </li>
+
+        <!-- PASSO 3 (SOLO STOP LOSS E TAKE PROFIT) -->
+        <li class="reveal reveal-d2" style="display:flex;flex-direction:column;align-items:center;gap:18px">
+          <span class="h num" style="width:56px;height:56px;border-radius:50%;background:#0F0D0A;border:2px solid #D4AF5A;box-shadow:0 0 0 6px #0F0D0A,0 0 30px -4px rgba(212,175,90,0.6);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#E2C06E">3</span>
+          <div class="card card-hover" style="flex:1;width:100%;overflow:hidden;display:flex;flex-direction:column">
+            <div style="padding:18px 18px 10px;background:linear-gradient(180deg,rgba(212,175,90,0.07),rgba(212,175,90,0));border-bottom:1px solid rgba(232,212,160,0.08)">
+              <svg viewBox="0 0 280 120" width="100%" aria-hidden="true" style="display:block;height:auto">
+                <line x1="8" y1="20" x2="272" y2="20" stroke="#E2C06E" stroke-width="2" stroke-dasharray="6 5"></line>
+                <line x1="8" y1="102" x2="272" y2="102" stroke="#E0735A" stroke-width="2" stroke-dasharray="6 5"></line>
+                <text x="14" y="15" font-family="Inter Tight, sans-serif" font-size="11" font-weight="700" fill="#E2C06E">TAKE PROFIT</text>
+                <text x="14" y="116" font-family="Inter Tight, sans-serif" font-size="11" font-weight="700" fill="#EE9A84">STOP LOSS</text>
+                <polyline class="chart-line" points="8,84 44,76 78,64 114,56 150,46 186,36 222,28 252,20" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline>
+                <circle cx="252" cy="20" r="5" fill="#E2C06E"></circle>
+              </svg>
+            </div>
+            <div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:12px">
+              <span style="font-size:12.5px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#E2C06E">Gestione del Rischio</span>
+              <p style="margin:0;font-size:17.5px;line-height:1.55;color:#F3EDE1">Ogni posizione aperta include fin dal primo millisecondo due parametri preimpostati:</p>
+              <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+                <li style="padding:11px 13px;border-radius:12px;background:rgba(224,115,90,0.08);border:1px solid rgba(224,115,90,0.25);font-size:15px;line-height:1.5;color:#D6CCBA"><strong class="h" style="display:block;color:#EE9A84;font-weight:600">Stop Loss definito</strong>chiude automaticamente l'operazione in caso di inversione, delimitando l'esposizione massima.</li>
+                <li style="padding:11px 13px;border-radius:12px;background:rgba(212,175,90,0.08);border:1px solid rgba(212,175,90,0.28);font-size:15px;line-height:1.5;color:#D6CCBA"><strong class="h" style="display:block;color:#E2C06E;font-weight:600">Take Profit automatico</strong>chiude la posizione al raggiungimento della soglia tecnica calcolata dal software.</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+
+    <!-- CTA INTERMEDIA -->
+    <div class="cta-strip reveal">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span class="h" style="font-size:20px;font-weight:700;color:#FFFFFF">Vuoi approfondire la logica di Aurum AI?</span>
+        <span style="font-size:15px;color:#D6CCBA">Scarica il <strong style="color:#E2C06E">Briefing Operativo Aurum AI</strong> e sblocca l'accesso live.</span>
+      </div>
+      <button type="button" class="cta-pill open-access-modal" data-source="Striscia Come Funziona — Sblocca accesso live">
+        Sblocca l'accesso live →
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ I 3 PILASTRI DEL NOSTRO STORICO (CON GRAFICI ANIMATI) ============ -->
+<section id="storico" class="lp-sec" style="padding:92px clamp(16px,4vw,48px)">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:38px">
+
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;max-width:860px">
+      <p class="eyebrow">Trasparenza Verificabile</p>
+      <h2 class="h" style="margin:0;font-weight:700;font-size:clamp(28px,3.5vw,45px);line-height:1.08;letter-spacing:-0.03em;color:#FFFFFF;text-wrap:balance">
+        I tre pilastri del nostro storico: <span style="color:#E2C06E">come lavora una vera Software House</span>
+      </h2>
+      <p style="margin:0;font-size:17.5px;color:#D6CCBA;max-width:64ch">
+        Nessuna confusione tra simulazioni e conti reali: distinguiamo in modo trasparente ogni fase di validazione tecnica di Aurum AI.
+      </p>
+    </div>
+
+    <div style="width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px">
+
+      <!-- PILASTRO 1: 2020 - OGGI | SVILUPPO & BACKTEST STORICO -->
+      <article class="card card-hover reveal" style="padding:26px;display:flex;flex-direction:column;gap:18px">
+        <span class="pillar-badge">2020 – Oggi • Pilastro 1</span>
+        <h3 class="h" style="margin:0;font-size:23px;line-height:1.2;color:#FFFFFF">Sviluppo &amp; Backtest Storico</h3>
+
+        <div class="pillar-chart-box" aria-hidden="true">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#8A8170">
+            <span>Stress-Test XAU/USD</span>
+            <span style="color:#E2C06E">6 Anni di Dati</span>
+          </div>
+          <svg viewBox="0 0 280 90" width="100%" style="display:block;height:auto">
+            <defs>
+              <linearGradient id="gBacktest" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E2C06E" stop-opacity="0.32"></stop>
+                <stop offset="100%" stop-color="#E2C06E" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="64" y="8" width="34" height="62" rx="4" fill="rgba(224,115,90,0.10)"></rect>
+            <rect x="164" y="8" width="38" height="62" rx="4" fill="rgba(224,115,90,0.10)"></rect>
+            <path class="chart-area" d="M8,68 L40,62 L72,56 L98,59 L134,44 L172,48 L206,30 L242,20 L272,12 L272,72 L8,72 Z" fill="url(#gBacktest)"></path>
+            <polyline class="chart-line" points="8,68 40,62 72,56 98,59 134,44 172,48 206,30 242,20 272,12" fill="none" stroke="#E2C06E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            <text x="81" y="20" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" font-weight="700" fill="#EE9A84">Inflazione</text>
+            <text x="183" y="20" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" font-weight="700" fill="#EE9A84">Tassi</text>
+            <text x="10" y="86" font-family="Inter Tight, sans-serif" font-size="10" fill="#8A8170">2020</text>
+            <text x="136" y="86" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" fill="#8A8170">2023</text>
+            <text x="270" y="86" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="10" font-weight="700" fill="#E2C06E">Oggi</text>
+          </svg>
+        </div>
+
+        <p style="margin:0;font-size:16px;line-height:1.55;color:#D6CCBA">
+          <strong style="color:#FFFFFF">6 anni di dati e stress-test su XAU/USD</strong> per verificare la tenuta del codice nelle fasi estreme di mercato (inflazione, variazioni dei tassi e movimenti improvvisi).
+        </p>
+      </article>
+
+      <!-- PILASTRO 2: 2025 - OGGI | CONTI REALI OPERATIVI -->
+      <article class="card card-hover reveal reveal-d1" style="padding:26px;display:flex;flex-direction:column;gap:18px">
+        <span class="pillar-badge">2025 – Oggi • Pilastro 2</span>
+        <h3 class="h" style="margin:0;font-size:23px;line-height:1.2;color:#FFFFFF">Conti Reali Operativi</h3>
+
+        <div class="pillar-chart-box" aria-hidden="true">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#8A8170">
+            <span>Terminale MT4 / MT5</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;color:#8FD9A8"><span style="width:6px;height:6px;border-radius:50%;background:#8FD9A8"></span>Conti Reali</span>
+          </div>
+          <svg viewBox="0 0 280 90" width="100%" style="display:block;height:auto">
+            <rect class="chart-bar" x="16" y="50" width="16" height="22" rx="3" fill="rgba(226,192,110,0.35)"></rect>
+            <rect class="chart-bar" x="44" y="42" width="16" height="30" rx="3" fill="rgba(226,192,110,0.48)"></rect>
+            <rect class="chart-bar" x="72" y="54" width="16" height="18" rx="3" fill="rgba(224,115,90,0.55)"></rect>
+            <rect class="chart-bar" x="100" y="34" width="16" height="38" rx="3" fill="rgba(226,192,110,0.62)"></rect>
+            <rect class="chart-bar" x="128" y="28" width="16" height="44" rx="3" fill="rgba(226,192,110,0.74)"></rect>
+            <rect class="chart-bar" x="156" y="36" width="16" height="36" rx="3" fill="rgba(226,192,110,0.60)"></rect>
+            <rect class="chart-bar" x="184" y="22" width="16" height="50" rx="3" fill="rgba(143,217,168,0.72)"></rect>
+            <rect class="chart-bar" x="212" y="18" width="16" height="54" rx="3" fill="rgba(143,217,168,0.85)"></rect>
+            <rect class="chart-bar" x="240" y="12" width="16" height="60" rx="3" fill="#E2C06E"></rect>
+            <line x1="8" y1="73" x2="272" y2="73" stroke="rgba(232,212,160,0.18)"></line>
+            <text x="10" y="86" font-family="Inter Tight, sans-serif" font-size="10" fill="#8A8170">2025</text>
+            <text x="270" y="86" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="10" font-weight="700" fill="#8FD9A8">Operatività Live</text>
+          </svg>
+        </div>
+
+        <p style="margin:0;font-size:16px;line-height:1.55;color:#D6CCBA">
+          <strong style="color:#FFFFFF">Operatività live continuativa su conti reali</strong> attivi direttamente su terminali MT4/MT5, monitorati quotidianamente dal nostro team di sviluppatori e trader.
+        </p>
+      </article>
+
+      <!-- PILASTRO 3: ULTIMI 7 MESI | TRACCIAMENTO PUBBLICO MYFXBOOK -->
+      <article class="card card-hover reveal reveal-d2" style="padding:26px;display:flex;flex-direction:column;gap:18px;border-color:rgba(226,192,110,0.42)">
+        <span class="pillar-badge" style="background:rgba(143,217,168,0.12);border-color:rgba(143,217,168,0.42);color:#8FD9A8">Ultimi 7 Mesi • Pilastro 3</span>
+        <h3 class="h" style="margin:0;font-size:23px;line-height:1.2;color:#FFFFFF">Tracciamento Pubblico Myfxbook</h3>
+
+        <div class="pillar-chart-box" aria-hidden="true">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#8A8170">
+            <span>Ente Terzo Indipendente</span>
+            <span style="color:#8FD9A8">✓ Verified</span>
+          </div>
+          <svg viewBox="0 0 280 90" width="100%" style="display:block;height:auto">
+            <defs>
+              <linearGradient id="gMyfx" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8FD9A8" stop-opacity="0.30"></stop>
+                <stop offset="100%" stop-color="#8FD9A8" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <line x1="8" y1="24" x2="272" y2="24" stroke="rgba(232,212,160,0.08)" stroke-dasharray="3 3"></line>
+            <line x1="8" y1="48" x2="272" y2="48" stroke="rgba(232,212,160,0.08)" stroke-dasharray="3 3"></line>
+            <path class="chart-area" d="M8,66 L48,58 L88,52 L128,44 L168,36 L208,26 L248,18 L272,12 L272,72 L8,72 Z" fill="url(#gMyfx)"></path>
+            <polyline class="chart-line" points="8,66 48,58 88,52 128,44 168,36 208,26 248,18 272,12" fill="none" stroke="#8FD9A8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            <circle cx="272" cy="12" r="4.5" fill="#8FD9A8"></circle>
+            <text x="10" y="86" font-family="Inter Tight, sans-serif" font-size="10" fill="#8A8170">Mese 1</text>
+            <text x="140" y="86" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" fill="#8A8170">Myfxbook Audit</text>
+            <text x="270" y="86" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="10" font-weight="700" fill="#8FD9A8">Mese 7</text>
+          </svg>
+        </div>
+
+        <p style="margin:0;font-size:16px;line-height:1.55;color:#D6CCBA">
+          <strong style="color:#FFFFFF">Conto live collegato a un ente terzo indipendente</strong>, aperto per permettere a chiunque di monitorare l'andamento attuale senza doversi fidare dei soli screenshot.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%">
+      <button type="button" class="cta open-access-modal" data-source="Sezione 3 Pilastri — Vedi Aurum AI in azione">
+        <span class="cta-main">Vedi Aurum AI in azione →</span>
+        <span class="cta-sub">Accedi allo storico verificato e al Briefing Operativo Aurum AI</span>
+      </button>
+      <p style="margin:0;max-width:780px;text-align:center;font-size:13.5px;color:#8A8170">
+        I backtest e gli storici operativi documentati si riferiscono a periodi passati e non costituiscono alcuna garanzia o promessa di risultati futuri.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SEZIONE PROP FIRM (CON GRAFICO ANIMATO) ============ -->
+<section id="prop-firm" class="lp-sec" style="background:var(--bg-alt);border-top:1px solid rgba(232,212,160,0.08);border-bottom:1px solid rgba(232,212,160,0.08);padding:88px clamp(16px,4vw,48px)">
+  <div style="max-width:1180px;margin:0 auto">
+    <div class="prop-grid">
+
+      <div class="reveal" style="display:flex;flex-direction:column;gap:18px">
+        <p class="eyebrow">Compatibilità Prop Firm</p>
+        <h2 class="h" style="margin:0;font-weight:700;font-size:clamp(28px,3.4vw,42px);line-height:1.08;letter-spacing:-0.03em;color:#FFFFFF;text-wrap:balance">
+          Progettato anche per il superamento delle <span style="color:#E2C06E">challenge Prop Firm</span>
+        </h2>
+        <p style="margin:0;font-size:17.5px;line-height:1.6;color:#D6CCBA">
+          Grazie all'assenza di martingala e griglia, allo Stop Loss predefinito e al controllo rigoroso del drawdown, <strong style="color:#FFFFFF">Aurum AI è adatto al superamento della maggior parte delle challenge delle Prop Firm</strong>, rispettando i parametri giornalieri e complessivi richiesti dalle principali società di valutazione.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:4px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;font-size:14.5px;font-weight:600">
+              <span style="color:#F3EDE1">Controllo Daily Drawdown</span>
+              <span style="color:#8FD9A8">Entro i limiti standard</span>
+            </div>
+            <div class="prop-metric-bar">
+              <div class="prop-metric-fill" style="width:94%;background:linear-gradient(90deg,#55B47A,#8FD9A8)"></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;font-size:14.5px;font-weight:600">
+              <span style="color:#F3EDE1">Assenza di Martingala / Griglia</span>
+              <span style="color:#E2C06E">100% Conforme</span>
+            </div>
+            <div class="prop-metric-bar">
+              <div class="prop-metric-fill" style="width:100%;background:linear-gradient(90deg,#C9A24B,#F2D78E)"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:8px">
+          <button type="button" class="cta-outline open-access-modal" data-source="Sezione Prop Firm — Richiedi accesso e opzioni">
+            Richiedi accesso e opzioni di prova →
+          </button>
+        </div>
+      </div>
+
+      <div class="card card-hover reveal reveal-d1" style="padding:26px;display:flex;flex-direction:column;gap:16px;border-color:rgba(226,192,110,0.35)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <span style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#E2C06E;display:block">Profilo Challenge</span>
+            <span class="h" style="font-size:20px;font-weight:700;color:#FFFFFF">Curva di Rischio vs Limiti Prop</span>
+          </div>
+          <span style="padding:5px 11px;border-radius:999px;background:rgba(143,217,168,0.12);border:1px solid rgba(143,217,168,0.38);font-size:12px;font-weight:700;color:#8FD9A8">Prop-Ready</span>
+        </div>
+
+        <div class="pillar-chart-box" style="padding:18px 16px 14px" aria-hidden="true">
+          <svg viewBox="0 0 340 165" width="100%" style="display:block;height:auto">
+            <defs>
+              <linearGradient id="gProp" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E2C06E" stop-opacity="0.28"></stop>
+                <stop offset="100%" stop-color="#E2C06E" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <line x1="12" y1="26" x2="328" y2="26" stroke="#8FD9A8" stroke-width="1.6" stroke-dasharray="5 4"></line>
+            <text x="16" y="20" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="700" fill="#8FD9A8">TARGET CHALLENGE</text>
+
+            <line x1="12" y1="98" x2="328" y2="98" stroke="rgba(232,212,160,0.22)" stroke-width="1.2"></line>
+            <text x="326" y="93" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#8A8170">Balance iniziale</text>
+
+            <rect x="12" y="132" width="316" height="22" rx="4" fill="rgba(224,115,90,0.12)"></rect>
+            <line x1="12" y1="132" x2="328" y2="132" stroke="#E0735A" stroke-width="1.6" stroke-dasharray="5 4"></line>
+            <text x="16" y="146" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="700" fill="#EE9A84">LIMITE MAX DRAWDOWN (MAI VIOLATO)</text>
+
+            <path class="chart-area" d="M16,98 L54,92 L92,102 L130,84 L168,78 L206,62 L244,54 L282,38 L318,26 L318,98 L16,98 Z" fill="url(#gProp)"></path>
+            <polyline class="chart-line" points="16,98 54,92 92,102 130,84 168,78 206,62 244,54 282,38 318,26" fill="none" stroke="#E2C06E" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            <circle cx="318" cy="26" r="5" fill="#8FD9A8"></circle>
+          </svg>
+        </div>
+
+        <p style="margin:0;font-size:14.5px;line-height:1.5;color:#B4AA98">
+          Impostazione del rischio personalizzabile in base alle regole specifiche della Prop Firm scelta (es. limite giornaliero 4%–5% e drawdown massimo 8%–10%).
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIANZE (4 SOPRA, 4 SOTTO SU DESKTOP / 1 SU MOBILE + BLUR AUTOMATICO) ============ -->
+<section id="risultati" class="lp-sec" style="padding:88px clamp(16px,4vw,48px)">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:36px;align-items:center">
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px">
+      <p class="eyebrow">Feedback &amp; Storici</p>
+      <h2 class="h" style="margin:0;font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-0.03em;color:#FFFFFF">Alcuni risultati degli utenti <span style="color:#E2C06E">di Aurum AI</span></h2>
+    </div>
+
+    <div class="testi-grid">
+      <!-- RIGA 1 -->
+      <figure class="card card-hover reveal" style="margin:0;padding:10px">
+        <div class="testi-shot">
+          <img src="assets/IMG_20261215_152904_813.jpg" alt="Testimonianza utente Aurum AI" loading="lazy">
+          <span class="blur-name" aria-hidden="true"></span>
+          <span class="blur-avatar" aria-hidden="true"></span>
+        </div>
+      </figure>
+
+      <figure class="card card-hover reveal reveal-d1" style="margin:0;padding:10px">
+        <div class="testi-shot">
+          <img src="assets/IMG_20261215_152906_728.jpg" alt="Testimonianza utente Aurum AI" loading="lazy">
+          <span class="blur-name" aria-hidden="true"></span>
+          <span class="blur-avatar" aria-hidden="true"></span>
+        </div>
+      </figure>
+
+      <figure class="card card-hover reveal reveal-d2" style="margin:0;padding:10px">
+        <div class="testi-shot">
+          <img src="assets/IMG_20261215_152909_910.jpg" alt="Testimonianza utente Aurum AI" loading="lazy">
+          <span class="blur-name" aria-hidden="true"></span>
+          <span class="blur-avatar" aria-hidden="true"></span>
+        </div>
+      </figure>
+
+      <figure class="card card-hover reveal reveal-d2" style="margin:0;padding:10px">
+        <div class="testi-shot">
+          <img src="assets/IMG_20261215_152910_068.jpg" alt="Testimonianza utente Aurum AI" loading="lazy">
+          <span class="blur-name" aria-hidden="true"></span>
+          <span class="blur-avatar" aria-hidden="true"></span>
+        </div>
+      </figure>
+
+      <!-- RIGA 2 -->
+      <figure class="card card-hover reveal" style="margin:0;padding:10px">
+        <div class="testi-shot">
+          <img src="assets/IMG_20261215_152910_189.jpg" alt="Testimonianza utente Aurum AI" loading="lazy">
+          <span class="blur-name" aria-hidden="true"></span>
+          <span class="blur-avatar" aria-hidden="true"></span>
+        </div>
+      </figure>
+
+      <figure class="card card-hover reveal reveal-d1" style="margin:0;padding:10px">
+        <div class="testi-shot">
+          <img src="assets/IMG_20261215_152913_052.jpg" alt="Testimonianza utente Aurum AI" loading="lazy">
+          <span class="blur-name" aria-hidden="true"></span>
+          <span class="blur-avatar" aria-hidden="true"></span>
+        </div>
+      </figure>
+
+      <figure class="card card-hover reveal reveal-d2" style="margin:0;padding:10px">
+        <div class="testi-shot">
+          <img src="assets/IMG_20261215_153334_695.jpg" alt="Testimonianza utente Aurum AI" loading="lazy">
+          <span class="blur-name" aria-hidden="true"></span>
+          <span class="blur-avatar" aria-hidden="true"></span>
+        </div>
+      </figure>
+
+      <figure class="card card-hover reveal reveal-d2" style="margin:0;padding:10px">
+        <div class="testi-shot">
+          <img src="assets/IMG_20261215_153352_417.jpg" alt="Testimonianza utente Aurum AI" loading="lazy">
+          <span class="blur-name" aria-hidden="true"></span>
+          <span class="blur-avatar" aria-hidden="true"></span>
+        </div>
+      </figure>
+    </div>
+
+    <button type="button" class="cta-outline open-access-modal reveal" data-source="Sezione Risultati — Vedi Aurum AI in azione">
+      Vedi Aurum AI in azione →
+    </button>
+
+    <p style="margin:0;text-align:center;font-size:13.5px;color:#8A8170">Storici operativi reali condivisi dagli utenti. L'operatività sui mercati comporta rischi e può generare perdite: i risultati passati non garantiscono risultati futuri.</p>
+  </div>
+</section>
+
+<!-- ============ CONFRONTO TECNICO ============ -->
+<section class="lp-sec" style="background:var(--bg-alt);border-top:1px solid rgba(232,212,160,0.08);border-bottom:1px solid rgba(232,212,160,0.08);padding:88px clamp(16px,4vw,48px)">
+  <div style="max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:32px;align-items:center">
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px">
+      <p class="eyebrow">Differenza architetturale</p>
+      <h2 class="h" style="margin:0;font-weight:700;font-size:clamp(28px,3.2vw,42px);line-height:1.1;letter-spacing:-0.03em;color:#FFFFFF">Approccio da Software House vs <span style="color:#E2C06E">sistemi convenzionali</span></h2>
+    </div>
+
+    <div class="reveal" style="width:100%;overflow-x:auto;border-radius:22px">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th scope="col" style="width:22%;padding:22px 20px;background:#12100C;text-align:left;vertical-align:bottom"><span class="cmp-cap" style="font-size:12.5px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#8A8170">Parametro</span></th>
+            <th scope="col" style="width:39%;padding:22px 22px;background:linear-gradient(180deg,rgba(212,175,90,0.22),rgba(212,175,90,0.10));border-top:3px solid #D4AF5A;border-left:1px solid rgba(212,175,90,0.45);border-right:1px solid rgba(212,175,90,0.45);text-align:left;vertical-align:bottom"><div style="display:flex;align-items:center;gap:12px"><span class="cmp-hico" style="flex:none;width:36px;height:36px;border-radius:50%;background:#D4AF5A;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="h cmp-name" style="font-size:24px;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF">Aurum AI</span></div></th>
+            <th scope="col" style="width:39%;padding:22px 22px;background:#12100C;text-align:left;vertical-align:bottom"><div style="display:flex;align-items:center;gap:12px"><span class="cmp-hico" style="flex:none;width:36px;height:36px;border-radius:50%;background:rgba(224,115,90,0.14);border:1px solid rgba(224,115,90,0.45);display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EE9A84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span><span class="h cmp-name" style="font-size:24px;font-weight:700;letter-spacing:-0.02em;color:#B4AA98">Sistemi comuni</span></div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" style="padding:24px 20px;background:#12100C;text-align:left"><div style="display:flex;flex-direction:column;gap:10px"><span class="cmp-ico" style="width:40px;height:40px;border-radius:12px;background:rgba(232,212,160,0.08);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"></path></svg></span><span class="h cmp-label" style="font-size:17px;font-weight:700;line-height:1.3;color:#FFFFFF">Gestione del rischio:</span></div></th>
+            <td style="padding:24px 22px;background:rgba(212,175,90,0.07);border-left:1px solid rgba(212,175,90,0.45);border-right:1px solid rgba(212,175,90,0.45)"><div style="display:flex;flex-direction:column;gap:14px"><div aria-hidden="true" style="height:64px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px"><svg viewBox="0 0 260 44" width="100%" height="44" preserveAspectRatio="none" style="display:block"><rect x="0" y="14" width="260" height="18" rx="4" fill="rgba(212,175,90,0.14)"></rect><line x1="0" y1="14" x2="260" y2="14" stroke="rgba(212,175,90,0.55)" stroke-dasharray="4 4"></line><polyline class="chart-line" points="0,24 20,21 40,26 60,22 80,25 100,20 120,24 140,22 160,26 180,21 200,24 220,22 240,25 260,23" fill="none" stroke="#E2C06E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></polyline></svg><span style="font-size:11.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#8A8170">Esposizione controllata</span></div><div style="display:flex;gap:12px;align-items:flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M20 6 9 17l-5-5"></path></svg><span class="cmp-txt" style="font-size:16.5px;line-height:1.55;color:#F3EDE1">Analisi multi-fattore con Stop Loss e Take Profit predefiniti su ogni singola operazione.</span></div></div></td>
+            <td style="padding:24px 22px;background:#0F0D0A"><div style="display:flex;flex-direction:column;gap:14px"><div aria-hidden="true" style="height:64px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px"><svg viewBox="0 0 190 44" width="100%" height="44" preserveAspectRatio="xMinYMax meet" style="display:block"><rect class="chart-bar" x="8" y="41" width="24" height="3" rx="3" fill="#E0735A" fill-opacity="0.45"></rect><rect class="chart-bar" x="44" y="38" width="24" height="6" rx="3" fill="#E0735A" fill-opacity="0.56"></rect><rect class="chart-bar" x="80" y="33" width="24" height="11" rx="3" fill="#E0735A" fill-opacity="0.67"></rect><rect class="chart-bar" x="116" y="22" width="24" height="22" rx="3" fill="#E0735A" fill-opacity="0.78"></rect><rect class="chart-bar" x="152" y="0" width="24" height="44" rx="3" fill="#E0735A" fill-opacity="0.89"></rect></svg><span style="font-size:11.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#8A8170">Esposizione esponenziale</span></div><div style="display:flex;gap:12px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EE9A84" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px"><path d="M18 6 6 18M6 6l12 12"></path></svg><span class="cmp-txt" style="font-size:16.5px;line-height:1.55;color:#B4AA98">Logiche a martingala o griglia che aumentano i lotti in perdita ed espongono il conto nei cambi di trend.</span></div></div></td>
+          </tr>
+          <tr>
+            <th scope="row" style="padding:24px 20px;background:#12100C;text-align:left"><div style="display:flex;flex-direction:column;gap:10px"><span class="cmp-ico" style="width:40px;height:40px;border-radius:12px;background:rgba(232,212,160,0.08);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span><span class="h cmp-label" style="font-size:17px;font-weight:700;line-height:1.3;color:#FFFFFF">Continuità operativa:</span></div></th>
+            <td style="padding:24px 22px;background:rgba(212,175,90,0.07);border-left:1px solid rgba(212,175,90,0.45);border-right:1px solid rgba(212,175,90,0.45)"><div style="display:flex;flex-direction:column;gap:14px"><div aria-hidden="true" style="height:64px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px"><svg viewBox="0 0 260 44" width="100%" height="44" preserveAspectRatio="none" style="display:block"><polyline class="chart-line" points="0,40 37,40 37,35 74,35 74,30 111,30 111,25 148,25 148,20 185,20 185,14 222,14 222,8 260,8" fill="none" stroke="#E2C06E" stroke-width="2.4" stroke-linejoin="round"></polyline><circle cx="257" cy="8" r="3.5" fill="#E2C06E"></circle></svg><span style="font-size:11.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#8A8170">Approccio progressivo</span></div><div style="display:flex;gap:12px;align-items:flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M20 6 9 17l-5-5"></path></svg><span class="cmp-txt" style="font-size:16.5px;line-height:1.55;color:#F3EDE1">Progettato per una gestione disciplinata nel medio-lungo periodo, con manutenzione costante del codice.</span></div></div></td>
+            <td style="padding:24px 22px;background:#0F0D0A"><div style="display:flex;flex-direction:column;gap:14px"><div aria-hidden="true" style="height:64px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px"><svg viewBox="0 0 260 44" width="100%" height="44" preserveAspectRatio="none" style="display:block"><line x1="0" y1="40" x2="260" y2="40" stroke="rgba(232,212,160,0.18)"></line><polyline class="chart-line" points="0,38 40,34 80,26 120,14 150,4 170,6 190,42 260,42" fill="none" stroke="#E0735A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></polyline><circle cx="190" cy="42" r="3.5" fill="#E0735A"></circle></svg><span style="font-size:11.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#8A8170">Alta instabilità</span></div><div style="display:flex;gap:12px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EE9A84" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px"><path d="M18 6 6 18M6 6l12 12"></path></svg><span class="cmp-txt" style="font-size:16.5px;line-height:1.55;color:#B4AA98">Sistemi non aggiornati che subiscono forti sbilanciamenti al primo movimento anomalo di mercato.</span></div></div></td>
+          </tr>
+          <tr>
+            <th scope="row" style="padding:24px 20px;background:#12100C;text-align:left"><div style="display:flex;flex-direction:column;gap:10px"><span class="cmp-ico" style="width:40px;height:40px;border-radius:12px;background:rgba(232,212,160,0.08);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"></path><path d="M15 17h6v-6"></path></svg></span><span class="h cmp-label" style="font-size:17px;font-weight:700;line-height:1.3;color:#FFFFFF">Trasparenza dei dati:</span></div></th>
+            <td style="padding:24px 22px;background:rgba(212,175,90,0.07);border-left:1px solid rgba(212,175,90,0.45);border-right:1px solid rgba(212,175,90,0.45);border-bottom:1px solid rgba(212,175,90,0.45)"><div style="display:flex;flex-direction:column;gap:8px"><span class="h cmp-big" style="font-size:26px;line-height:1.15;font-weight:700;color:#E2C06E">Myfxbook Pubblico</span><span class="cmp-txt" style="font-size:16px;line-height:1.5;color:#F3EDE1">Storico suddiviso in 3 pilastri chiari (backtest, conti reali MT4/MT5 e audit pubblico indipendente).</span></div></td>
+            <td style="padding:24px 22px;background:#0F0D0A"><div style="display:flex;flex-direction:column;gap:8px"><span class="h cmp-big" style="font-size:26px;line-height:1.15;font-weight:700;color:#EE9A84">Solo Screenshot</span><span class="cmp-txt" style="font-size:16px;line-height:1.5;color:#B4AA98">Immagini isolate senza tracciamento esterno verificabile né distinzione tra demo e conti reali.</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button type="button" class="cta-pill open-access-modal reveal" data-source="Sezione Confronto — Sblocca accesso live">
+      Sblocca l'accesso live →
+    </button>
+  </div>
+</section>
+
+<!-- ============ DOPPIO FUNNEL PARITARIO: DUE MODALITÀ DI ACCESSO ============ -->
+<section id="piani" class="lp-sec" style="position:relative;overflow:hidden;padding:96px clamp(16px,4vw,48px)">
+  <div aria-hidden="true" style="position:absolute;left:50%;top:-220px;transform:translateX(-50%);width:1100px;max-width:140%;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,175,90,0.15),rgba(212,175,90,0) 72%);pointer-events:none"></div>
+
+  <div style="position:relative;max-width:1120px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:42px">
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;max-width:760px">
+      <p class="eyebrow">Modalità di attivazione</p>
+      <h2 class="h" style="margin:0;font-weight:700;font-size:clamp(30px,3.8vw,48px);line-height:1.08;letter-spacing:-0.03em;color:#FFFFFF;text-wrap:balance">
+        Due soluzioni paritarie per utilizzare <span style="color:#E2C06E">Aurum AI</span>
+      </h2>
+      <p style="margin:0;font-size:18px;color:#D6CCBA">
+        Scegli liberamente la formula più coerente con il tuo profilo operativo: test diretto tramite broker partner oppure licenza dedicata con installazione guidata.
+      </p>
+    </div>
+
+    <div class="plans-grid">
+
+      <!-- OPZIONE 1: BROKER PARTNER -->
+      <article class="plan-card reveal">
+        <span class="plan-badge">Modalità 1 • Prova &amp; Capitali Minimi</span>
+        <div>
+          <h3 class="h" style="margin:0;font-size:26px;font-weight:700;color:#FFFFFF">Accesso Broker Partner</h3>
+          <p style="margin:8px 0 0;font-size:15.5px;color:#D6CCBA">Collegamento tramite un nostro broker convenzionato per mettere alla prova il software senza costi di licenza.</p>
+        </div>
+
+        <div class="plan-note">
+          <strong style="color:#E2C06E">Consigliata per iniziare:</strong> ideale per chi parte con capitali minimi o desidera testare concretamente Aurum AI prima di valutare altre formule.
+        </div>
+
+        <div style="padding:16px 0;border-top:1px solid rgba(232,212,160,0.14);border-bottom:1px solid rgba(232,212,160,0.14);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <span class="h num" style="font-size:46px;font-weight:700;line-height:1;color:#E2C06E">0€</span>
+          <span style="font-size:15px;font-weight:600;color:#F3EDE1">di licenza • <strong style="color:#E2C06E">10% solo sui profitti</strong> generati dal software</span>
+        </div>
+
+        <ul class="plan-list">
+          <li>
+            <span class="plan-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span>Attivazione su un nostro <strong>broker partner selezionato</strong></span>
+          </li>
+          <li>
+            <span class="plan-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span><strong>Nessun costo iniziale</strong> e nessun canone mensile fisso</span>
+          </li>
+          <li>
+            <span class="plan-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span>Trattenuta del <strong>10% esclusivamente sui profitti effettivi</strong> generati da Aurum AI</span>
+          </li>
+          <li>
+            <span class="plan-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span>Aggiornamenti del software e assistenza tecnica 7/7 inclusi</span>
+          </li>
+        </ul>
+
+        <button type="button" class="cta open-access-modal" data-source="Piano Broker Partner (10%)" style="max-width:none">
+          <span class="cta-main">Richiedi accesso e opzioni di prova →</span>
+          <span class="cta-sub">Include Briefing Operativo Aurum AI gratuito</span>
+        </button>
+      </article>
+
+      <!-- OPZIONE 2: LICENZA DEDICATA 699€ -->
+      <article class="plan-card reveal reveal-d1">
+        <span class="plan-badge">Modalità 2 • Licenza &amp; Gruppo Privato</span>
+        <div>
+          <h3 class="h" style="margin:0;font-size:26px;font-weight:700;color:#FFFFFF">Licenza Aurum AI</h3>
+          <p style="margin:8px 0 0;font-size:15.5px;color:#D6CCBA">Licenza software completa con installazione 1-a-1 insieme al nostro tecnico e accesso alla community privata.</p>
+        </div>
+
+        <div class="plan-note">
+          <strong style="color:#E2C06E">Soluzione completa:</strong> pensata per chi preferisce azzerare ogni percentuale sui risultati e confrontarsi direttamente con il team di sviluppo.
+        </div>
+
+        <div style="padding:16px 0;border-top:1px solid rgba(232,212,160,0.14);border-bottom:1px solid rgba(232,212,160,0.14);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <span class="h num" style="font-size:46px;font-weight:700;line-height:1;color:#E2C06E">699€</span>
+          <span style="font-size:15px;font-weight:600;color:#F3EDE1">licenza una tantum • <strong style="color:#E2C06E">0% di commissioni</strong> sui risultati</span>
+        </div>
+
+        <ul class="plan-list">
+          <li>
+            <span class="plan-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span><strong>Licenza ufficiale Aurum AI</strong> senza alcuna trattenuta percentuale</span>
+          </li>
+          <li>
+            <span class="plan-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span><strong>Installazione guidata dal nostro tecnico</strong> fino alla configurazione completa</span>
+          </li>
+          <li>
+            <span class="plan-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span><strong>Accesso esclusivo al Gruppo Privato</strong> per scambiare opinioni con il nostro team e gli altri membri</span>
+          </li>
+          <li>
+            <span class="plan-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span>Aggiornamenti software e supporto tecnico prioritario 7/7</span>
+          </li>
+        </ul>
+
+        <button type="button" class="cta open-access-modal" data-source="Piano Licenza 699€" style="max-width:none">
+          <span class="cta-main">Accedi all'area operativa →</span>
+          <span class="cta-sub">Include Briefing Operativo Aurum AI gratuito</span>
+        </button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ IL TEAM DI SVILUPPATORI E TRADER & MODELLO OPERATIVO ============ -->
+<section class="lp-sec" style="background:var(--bg-alt);border-top:1px solid rgba(232,212,160,0.08);padding:88px clamp(16px,4vw,48px)">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:44px">
+    <div style="width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:36px 56px">
+      <div class="reveal" style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:18px">
+        <p class="eyebrow">Il nostro team</p>
+        <h2 class="h" style="margin:0;font-weight:700;font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-0.03em;color:#FFFFFF;text-wrap:balance">Un team di sviluppatori e trader focalizzato su stabilità e trasparenza</h2>
+        <p style="margin:0;max-width:52ch;font-size:18.5px;line-height:1.55;font-weight:600;color:#FFFFFF">Dal 2020 il team di sviluppatori e trader di TheGoldFX progetta e perfeziona sistemi automatizzati dedicati al mercato dell'oro.</p>
+        <p style="margin:0;max-width:52ch;font-size:17.5px;line-height:1.6;color:#D6CCBA">Abbiamo strutturato due canali di accesso chiari per rispondere a esigenze diverse: chi parte con <strong style="color:#E2C06E">capitali contenuti o vuole prima testare il software</strong> può operare tramite broker partner riconoscendo il 10% solo sui profitti prodotti da Aurum AI.</p>
+        <p style="margin:0;max-width:52ch;font-size:17.5px;line-height:1.6;color:#D6CCBA">Chi invece desidera la <strong style="color:#FFFFFF">licenza dedicata senza percentuali</strong>, affiancato passo dopo passo dal nostro tecnico e inserito nel gruppo privato di confronto con sviluppatori, trader e membri, può scegliere la formula a 699€.</p>
+        <div style="margin-top:4px;padding:18px 20px;border-radius:16px;background:rgba(212,175,90,0.08);border:1px solid rgba(212,175,90,0.28)">
+          <p class="h" style="margin:0;font-size:18.5px;line-height:1.45;font-weight:600;color:#F3EDE1">Il nostro obiettivo di software house è uno solo: evolvere costantemente il codice per mantenere affidabilità e controllo del rischio.</p>
+        </div>
+      </div>
+
+      <div class="reveal reveal-d1" style="flex:1 1 380px;min-width:0;position:relative;aspect-ratio:4/3;max-height:460px;overflow:hidden;border-radius:24px;background:#12100C;border:1px solid rgba(212,175,90,0.28);box-shadow:0 40px 80px -40px rgba(0,0,0,0.95);display:flex;align-items:center;justify-content:center">
+        <!-- Inserire opzionalmente una foto del team in assets/team-thegoldfx.jpg -->
+        <img src="assets/team-thegoldfx.jpg" alt="Team di sviluppatori e trader della software house TheGoldFX" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+        <div style="position:relative;padding:28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
+          <span style="width:62px;height:62px;border-radius:18px;background:rgba(212,175,90,0.14);border:1px solid rgba(212,175,90,0.4);display:flex;align-items:center;justify-content:center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </span>
+          <span class="h" style="font-size:22px;font-weight:700;color:#FFFFFF">TheGoldFX Dev &amp; Trading Team</span>
+          <span style="font-size:14.5px;color:#B4AA98;max-width:30ch">Sviluppo MQL4/MQL5, analisi di mercato e monitoraggio continuo.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA FINALE -->
+    <div class="card reveal" style="width:100%;max-width:940px;padding:38px clamp(20px,4vw,44px);text-align:center;background:linear-gradient(180deg,rgba(212,175,90,0.12),#14110D);border-color:rgba(212,175,90,0.42);display:flex;flex-direction:column;align-items:center;gap:22px">
+      <div style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+        <h2 class="h" style="margin:0;font-size:clamp(24px,3vw,34px);line-height:1.15;color:#FFFFFF">Ricevi il <span style="color:#E2C06E">Briefing Operativo Aurum AI</span> e sblocca l'accesso live</h2>
+        <p style="margin:0;font-size:16.5px;color:#D6CCBA">Inserisci la tua email per ottenere subito il documento tecnico gratuito e sbloccare l'ingresso diretto all'area operativa con il nostro team.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:100%">
+        <button type="button" class="cta open-access-modal" data-source="CTA Finale — Sblocca accesso live" style="flex:1 1 280px;max-width:390px">
+          <span class="cta-main">Sblocca l'accesso live →</span>
+          <span class="cta-sub">Briefing Operativo gratuito + Accesso immediato</span>
+        </button>
+        <button type="button" class="cta-outline open-access-modal" data-source="CTA Finale — Vedi Aurum AI in azione" style="flex:1 1 240px;max-width:320px">
+          Vedi Aurum AI in azione →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer style="position:relative;overflow:hidden;border-top:1px solid rgba(232,212,160,0.10)">
+  <div aria-hidden="true" style="position:absolute;left:50%;top:-260px;transform:translateX(-50%);width:900px;max-width:100%;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,175,90,0.16),rgba(212,175,90,0));pointer-events:none"></div>
+  <div style="position:relative;max-width:780px;margin:0 auto;padding:48px 16px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px">
+    <div class="brand-lockup" style="pointer-events:none">
+      <span class="brand-name" style="font-size:24px">TheGold<span>FX</span></span>
+      <span class="brand-tag">Software House</span>
+    </div>
+    <nav aria-label="Link legali" style="display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px">
+      <a href="https://thegoldfx.netlify.app/terms" style="display:inline-flex;align-items:center;min-height:44px;color:#E9DDC2;text-decoration:none;font-size:15px">Termini e Condizioni</a>
+      <a href="https://thegoldfx.netlify.app/privacy-policy" style="display:inline-flex;align-items:center;min-height:44px;color:#E9DDC2;text-decoration:none;font-size:15px">Privacy Policy</a>
+      <a href="https://thegoldfx.netlify.app/cookie-policy" style="display:inline-flex;align-items:center;min-height:44px;color:#E9DDC2;text-decoration:none;font-size:15px">Cookie Policy</a>
+    </nav>
+    <p style="margin:0;font-size:13.5px;line-height:1.7;color:#A99F8D">Contenuto a finalità informativa, tecnologica ed educativa. L'operatività sui mercati finanziari comporta rischi elevati e può determinare la perdita parziale o totale del capitale investito. Le performance storiche non garantiscono in alcun modo risultati futuri. TheGoldFX sviluppa e fornisce strumenti software e non svolge attività di consulenza finanziaria personalizzata. Questo sito non fa parte del sito Facebook o di Meta Platforms, Inc., né è approvato in alcun modo da Meta.</p>
+    <p style="margin:0;font-size:14px;font-weight:600;color:#E9DDC2">© 2026 TheGoldFX Software House. Tutti i diritti riservati.</p>
+  </div>
+</footer>
+
+</div>
+
+<!-- ============ MODALE RICHIESTA EMAIL + BRIEFING OPERATIVO AURUM AI + PULSANTE SBLOCCABILE ============ -->
+<div class="modal-backdrop" id="accessModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="closeModalBtn" aria-label="Chiudi finestra">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+    </button>
+
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;flex-direction:column;gap:8px;padding-right:30px">
+        <p class="eyebrow">Accesso Riservato</p>
+        <h3 id="modalTitle" class="h" style="margin:0;font-size:26px;line-height:1.15;color:#FFFFFF">Sblocca l'Area Operativa di <span style="color:#E2C06E">Aurum AI</span></h3>
+        <p style="margin:0;font-size:15.5px;line-height:1.5;color:#D6CCBA">Inserisci la tua email qui sotto per ricevere subito il <strong style="color:#FFFFFF">Briefing Operativo Aurum AI</strong> e sbloccare il pulsante di accesso live.</p>
+      </div>
+
+      <!-- Box Briefing Operativo Aurum AI -->
+      <div class="guide-box">
+        <span style="flex:none;width:44px;height:44px;border-radius:12px;background:rgba(212,175,90,0.16);border:1px solid rgba(212,175,90,0.4);display:flex;align-items:center;justify-content:center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+        </span>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span class="h" style="font-size:15.5px;font-weight:700;color:#FFFFFF">Briefing Operativo Aurum AI (Gratuito)</span>
+          <span style="font-size:13.5px;color:#B4AA98">Architettura del software, 3 pilastri dello storico, utilizzo Prop Firm e opzioni di accesso.</span>
+        </div>
+      </div>
+
+      <!-- Form Email -->
+      <form id="leadForm" style="display:flex;flex-direction:column;gap:12px" novalidate>
+        <input type="hidden" id="leadSource" name="source" value="">
+        <label for="leadEmail" style="font-size:13.5px;font-weight:600;color:#D6CCBA">La tua email migliore</label>
+        <input type="email" id="leadEmail" name="email" class="modal-input" placeholder="nome@esempio.it" required autocomplete="email">
+
+        <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45;color:#A99F8D;cursor:pointer">
+          <input type="checkbox" id="leadConsent" required style="margin-top:3px;accent-color:#E2C06E">
+          <span>Acconsento a ricevere il Briefing Operativo Aurum AI via email secondo la <a href="https://thegoldfx.netlify.app/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+        </label>
+
+        <p id="formError" style="display:none;margin:0;font-size:13.5px;font-weight:600;color:#EE9A84"></p>
+
+        <button type="submit" id="submitLeadBtn" class="cta" style="max-width:none;padding:15px 20px">
+          <span class="cta-main" style="font-size:17px">Ricevi il Briefing e sblocca l'accesso →</span>
+        </button>
+      </form>
+
+      <!-- Messaggio conferma -->
+      <div id="unlockSuccessMsg" style="display:none;padding:13px 15px;border-radius:14px;background:rgba(143,217,168,0.10);border:1px solid rgba(143,217,168,0.35);font-size:14.5px;line-height:1.45;color:#D8F5E2">
+        <strong>Perfetto!</strong> Ti abbiamo inviato il <strong>Briefing Operativo Aurum AI</strong> via email. Ora il pulsante qui sotto è sbloccato: cliccalo per entrare subito nell'area operativa live.
+      </div>
+
+      <!-- PULSANTE INIZIALMENTE BLOCCATO -> SI SBLOCCA DOPO L'EMAIL -->
+      <div style="display:flex;flex-direction:column;gap:6px;padding-top:4px;border-top:1px solid rgba(232,212,160,0.12)">
+        <span id="unlockStatusLabel" style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#8A8170;text-align:center">
+          Passaggio 2 • Sblocco accesso diretto
+        </span>
+        <a id="unlockedAreaBtn" class="unlock-btn is-locked" href="#" aria-disabled="true" tabindex="-1">
+          <svg id="lockIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span id="unlockBtnText">Accesso Live Bloccato — Inserisci l'email sopra</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* =========================================================
+     CONFIGURAZIONE LINK E WEBHOOK WIX
+     ========================================================= */
+  const DESTINATION_URL = "https://t.me/+wTn9pkhhiP02MWVk";
+  const WEBHOOK_URL = "https://manage.wix.com/_api/webhook-trigger/report/b8f0561e-99ed-424e-8528-5c5482aa69e1/5f184db3-2c83-4bf8-865b-ed636dd14aad";
+
+  /* 1. Scroll Reveal fluido + avvio animazioni grafici SVG */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('in'));
+  }
+
+  /* 2. Rotazione 3D libera a 360° sul lingotto Aurum AI (mouse + touch) */
+  const box = document.getElementById('aurumBox');
+  const stage = document.getElementById('aurumStage');
+  if (box && stage) {
+    let rotX = 8;
+    let rotY = -24;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let velX = 0;
+    let velY = 0;
+
+    function renderBox() {
+      box.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    }
+
+    stage.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      velX = 0;
+      velY = 0;
+      box.classList.add('is-dragging');
+      stage.setPointerCapture(e.pointerId);
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      startX = e.clientX;
+      startY = e.clientY;
+      velY = dx * 0.55;
+      velX = -dy * 0.45;
+      rotY += velY;
+      rotX = Math.max(-75, Math.min(75, rotX + velX));
+      renderBox();
+    });
+
+    function endDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      box.classList.remove('is-dragging');
+      if (stage.hasPointerCapture(e.pointerId)) {
+        stage.releasePointerCapture(e.pointerId);
+      }
+      function glide() {
+        if (isDragging) return;
+        velX *= 0.92;
+        velY *= 0.92;
+        rotY += velY;
+        rotX = Math.max(-75, Math.min(75, rotX + velX));
+        renderBox();
+        if (Math.abs(velX) > 0.08 || Math.abs(velY) > 0.08) {
+          requestAnimationFrame(glide);
+        }
+      }
+      requestAnimationFrame(glide);
+    }
+
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+    renderBox();
+  }
+
+  /* 3. Utility data nel formato atteso da Wix ("YYYY-MM-DD HH:MM") */
+  function formatSubmittedAt() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  /* 4. Gestione Modale Email + Invio Webhook Wix + Sblocco Pulsante */
+  const modal = document.getElementById('accessModal');
+  const closeBtn = document.getElementById('closeModalBtn');
+  const openTriggers = document.querySelectorAll('.open-access-modal');
+  const leadForm = document.getElementById('leadForm');
+  const leadEmail = document.getElementById('leadEmail');
+  const leadConsent = document.getElementById('leadConsent');
+  const leadSource = document.getElementById('leadSource');
+  const formError = document.getElementById('formError');
+  const submitLeadBtn = document.getElementById('submitLeadBtn');
+  const unlockSuccessMsg = document.getElementById('unlockSuccessMsg');
+  const unlockedAreaBtn = document.getElementById('unlockedAreaBtn');
+  const unlockBtnText = document.getElementById('unlockBtnText');
+  const unlockStatusLabel = document.getElementById('unlockStatusLabel');
+  const lockIcon = document.getElementById('lockIcon');
+
+  function unlockDestinationButton() {
+    unlockedAreaBtn.classList.remove('is-locked');
+    unlockedAreaBtn.classList.add('is-unlocked');
+    unlockedAreaBtn.setAttribute('href', DESTINATION_URL);
+    unlockedAreaBtn.setAttribute('target', '_blank');
+    unlockedAreaBtn.setAttribute('rel', 'noopener');
+    unlockedAreaBtn.removeAttribute('aria-disabled');
+    unlockedAreaBtn.removeAttribute('tabindex');
+    unlockBtnText.textContent = "Accedi ora all'Area Operativa Live →";
+    unlockStatusLabel.textContent = "Accesso sbloccato • Pronto all'ingresso";
+    unlockStatusLabel.style.color = "#8FD9A8";
+    lockIcon.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
+    unlockSuccessMsg.style.display = 'block';
+    leadForm.style.display = 'none';
+  }
+
+  if (sessionStorage.getItem('aurum_email_unlocked') === '1') {
+    unlockDestinationButton();
+  }
+
+  function openModal(sourceName) {
+    leadSource.value = sourceName || 'Landing';
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (leadForm.style.display !== 'none') {
+      setTimeout(() => leadEmail.focus(), 120);
+    }
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  openTriggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openModal(btn.getAttribute('data-source'));
+    });
+  });
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  leadForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formError.style.display = 'none';
+
+    const emailVal = leadEmail.value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(emailVal)) {
+      formError.textContent = "Inserisci un indirizzo email valido per ricevere il Briefing Operativo Aurum AI e sbloccare l'accesso.";
+      formError.style.display = 'block';
+      leadEmail.focus();
+      return;
+    }
+    if (!leadConsent.checked) {
+      formError.textContent = "Conferma la casella della Privacy Policy per procedere.";
+      formError.style.display = 'block';
+      return;
+    }
+
+    submitLeadBtn.disabled = true;
+    submitLeadBtn.style.opacity = '0.7';
+
+    const params = new URLSearchParams(window.location.search);
+    const payload = {
+      utm_source: params.get('utm_source') || '',
+      email: emailVal,
+      fbclid: params.get('fbclid') || '',
+      submitted_at: formatSubmittedAt(),
+      adset_id: params.get('adset_id') || '',
+      utm_content: params.get('utm_content') || leadSource.value || '',
+      utm_campaign: params.get('utm_campaign') || '',
+      ad_id: params.get('ad_id') || '',
+      referrer: document.referrer || '',
+      utm_medium: params.get('utm_medium') || '',
+      campaign_id: params.get('campaign_id') || '',
+      page_url: window.location.href,
+      utm_term: params.get('utm_term') || ''
+    };
+
+    if (WEBHOOK_URL) {
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        try {
+          await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: JSON.stringify(payload)
+          });
+        } catch (err2) {
+          // Non blocca lo sblocco lato utente
+        }
+      }
+    }
+
+    if (typeof window.fbq === 'function') {
+      window.fbq('track', 'Lead', { content_name: leadSource.value });
+    }
+
+    sessionStorage.setItem('aurum_email_unlocked', '1');
+    unlockDestinationButton();
+  });
+})();
+</script>
+</body>
+</html>
