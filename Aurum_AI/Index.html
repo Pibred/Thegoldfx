@@ -1053,7 +1053,63 @@ a:hover{color:var(--gold-bright)}
   border-top:1px solid rgba(232,212,160,0.10);
   padding:44px 16px 96px;
 }
+/* ============ MINI MENU NAVIGAZIONE ============ */
+.au-sec{scroll-margin-top:104px}
+.au-nav{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:6px 14px 8px;
+  border-top:1px solid rgba(232,212,160,0.08);
+}
+.au-nav::-webkit-scrollbar{display:none}
+.au-nav a{
+  flex:none;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  color:#B4AA98;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:color .2s ease,background .2s ease;
+}
+.au-nav a:hover{
+  color:#FFFFFF;
+  background:rgba(212,175,90,0.12);
+}
 
+@media (min-width: 960px){
+  .au-sec{scroll-margin-top:80px}
+  .au-topbar-wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .au-topbar-in{
+    max-width:none;
+    margin:0;
+    padding:12px 0;
+    flex:0 0 auto;
+  }
+  .au-nav{
+    border-top:0;
+    padding:0;
+    gap:4px;
+    overflow:visible;
+  }
+  .au-nav a{
+    font-size:13.5px;
+    padding:6px 11px;
+  }
+}
 /* ============ BREAKPOINT DESKTOP (>= 768px) ============ */
 @media (min-width: 768px){
   body{font-size:18px}
@@ -1117,16 +1173,6 @@ a:hover{color:var(--gold-bright)}
 
 <!-- ============ HEADER ============ -->
 <header class="au-topbar">
-  <div class="au-topbar-in">
-    <a class="au-brand" href="#top" aria-label="TheGoldFX Software House">
-      <span class="au-brand-name">TheGold<span>FX</span></span>
-      <span class="au-brand-tag">Software House</span>
-    </a>
-    <a class="au-topbar-cta au-scroll-cta" href="#accesso" data-source="Header — Ricevi l'accesso">
-      Ricevi l'accesso →
-    </a>
-  </div>
-</header>
 
 <!-- ============ 1. HERO ============ -->
 <section id="top" class="au-hero">
