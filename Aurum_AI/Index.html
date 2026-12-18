@@ -60,14 +60,14 @@ a:hover{color:var(--gold-bright)}
 .au-num{font-variant-numeric:tabular-nums}
 .au-wrap{width:100%;overflow-x:clip}
 .au-container{width:100%;max-width:1180px;margin:0 auto;padding:0 16px}
-.au-sec{padding:64px 0;position:relative}
+.au-sec{padding:64px 0;position:relative;scroll-margin-top:104px}
 .au-sec-alt{
   background:var(--bg-alt);
   border-top:1px solid rgba(232,212,160,0.08);
   border-bottom:1px solid rgba(232,212,160,0.08);
 }
 
-/* ============ TOPBAR ============ */
+/* ============ TOPBAR & MINI MENU ============ */
 .au-topbar{
   position:sticky;
   top:0;
@@ -136,6 +136,33 @@ a:hover{color:var(--gold-bright)}
   transition:transform .2s ease,filter .2s ease;
 }
 .au-topbar-cta:hover{color:#1A1408;filter:brightness(1.07);transform:translateY(-1px)}
+
+.au-nav{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:6px 14px 8px;
+  border-top:1px solid rgba(232,212,160,0.08);
+}
+.au-nav::-webkit-scrollbar{display:none}
+.au-nav a{
+  flex:none;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  color:#B4AA98;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:color .2s ease,background .2s ease;
+}
+.au-nav a:hover{
+  color:#FFFFFF;
+  background:rgba(212,175,90,0.12);
+}
 
 /* ============ BOTTONI & EYEBROW ============ */
 .au-eyebrow{
@@ -314,6 +341,16 @@ a:hover{color:var(--gold-bright)}
   border:1.5px solid rgba(212,175,90,0.42);
   box-shadow:0 24px 64px -20px rgba(0,0,0,0.9),0 0 60px -24px rgba(212,175,90,0.45);
 }
+.au-vsl-frame iframe,
+.au-vsl-frame video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  object-fit:cover;
+  display:block;
+}
 .au-play-btn{
   width:68px;
   height:68px;
@@ -391,7 +428,7 @@ a:hover{color:var(--gold-bright)}
   display:grid;
   grid-template-columns:1fr;
   gap:12px;
-  margin-bottom:26px;
+  margin-bottom:20px;
 }
 .au-tl-item{
   padding:18px 18px;
@@ -419,23 +456,6 @@ a:hover{color:var(--gold-bright)}
   border-color:rgba(143,217,168,0.42);
   color:var(--success);
 }
-.au-myfx-link{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  padding:13px 22px;
-  border-radius:14px;
-  background:rgba(143,217,168,0.10);
-  border:1.5px solid rgba(143,217,168,0.45);
-  color:#DDF5E5;
-  text-decoration:none;
-  font-family:'Space Grotesk',system-ui,sans-serif;
-  font-size:15.5px;
-  font-weight:700;
-  transition:background .2s ease,transform .2s ease;
-}
-.au-myfx-link:hover{background:rgba(143,217,168,0.18);color:#FFFFFF;transform:translateY(-2px)}
 
 /* ============ 3. COME FUNZIONA ============ */
 .au-steps{
@@ -737,7 +757,7 @@ a:hover{color:var(--gold-bright)}
   border:1px solid rgba(232,212,160,0.10);
 }
 
-/* ============ 6. TESTIMONIANZE (3 FISSE + MARQUEE INFINITO CSS) ============ */
+/* ============ 6. TESTIMONIANZE (3 TESTUALI + MARQUEE INFINITO IMMAGINI) ============ */
 .au-testi-featured{
   display:grid;
   grid-template-columns:1fr;
@@ -745,12 +765,36 @@ a:hover{color:var(--gold-bright)}
   margin-bottom:32px;
 }
 .au-testi-card{
-  padding:14px;
-  display:grid;
-  grid-template-columns:108px 1fr;
+  padding:22px 20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
   gap:14px;
-  align-items:center;
+  height:100%;
 }
+.au-quote-mark{
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:32px;
+  line-height:0.8;
+  color:var(--gold);
+  opacity:0.7;
+}
+.au-quote{
+  margin:0;
+  font-size:15.5px;
+  line-height:1.52;
+  color:#FFFFFF;
+  font-weight:500;
+}
+.au-author{
+  margin:0;
+  padding-top:12px;
+  border-top:1px solid rgba(232,212,160,0.10);
+  font-size:13.5px;
+  color:#B4AA98;
+}
+.au-author strong{color:#E2C06E}
+
 .au-shot{
   position:relative;
   border-radius:12px;
@@ -787,19 +831,6 @@ a:hover{color:var(--gold-bright)}
   -webkit-backdrop-filter:blur(8px);
   pointer-events:none;
 }
-.au-quote{
-  margin:0 0 10px;
-  font-size:15px;
-  line-height:1.48;
-  color:#FFFFFF;
-  font-weight:500;
-}
-.au-author{
-  margin:0;
-  font-size:13px;
-  color:#B4AA98;
-}
-.au-author strong{color:#E2C06E}
 
 /* Nastro infinito CSS puro con sfumatura ai bordi */
 .au-marquee{
@@ -813,7 +844,7 @@ a:hover{color:var(--gold-bright)}
 .au-marquee-track{
   display:flex;
   width:max-content;
-  animation:auMarqueeScroll 46s linear infinite;
+  animation:auMarqueeScroll 54s linear infinite;
   will-change:transform;
 }
 .au-marquee:hover .au-marquee-track,
@@ -975,14 +1006,18 @@ a:hover{color:var(--gold-bright)}
 .au-team-photo{
   position:relative;
   width:100%;
-  aspect-ratio:16/10;
+  aspect-ratio:4/3;
   border-radius:16px;
   overflow:hidden;
   background:#12100C;
-  border:1px solid rgba(212,175,90,0.28);
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  border:1px solid rgba(212,175,90,0.32);
+}
+.au-team-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 20%;
+  display:block;
 }
 .au-form-box{
   max-width:640px;
@@ -1053,63 +1088,7 @@ a:hover{color:var(--gold-bright)}
   border-top:1px solid rgba(232,212,160,0.10);
   padding:44px 16px 96px;
 }
-/* ============ MINI MENU NAVIGAZIONE ============ */
-.au-sec{scroll-margin-top:104px}
-.au-nav{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  overflow-x:auto;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
-  padding:6px 14px 8px;
-  border-top:1px solid rgba(232,212,160,0.08);
-}
-.au-nav::-webkit-scrollbar{display:none}
-.au-nav a{
-  flex:none;
-  padding:4px 10px;
-  border-radius:999px;
-  font-size:12.5px;
-  font-weight:600;
-  color:#B4AA98;
-  text-decoration:none;
-  white-space:nowrap;
-  transition:color .2s ease,background .2s ease;
-}
-.au-nav a:hover{
-  color:#FFFFFF;
-  background:rgba(212,175,90,0.12);
-}
 
-@media (min-width: 960px){
-  .au-sec{scroll-margin-top:80px}
-  .au-topbar-wrap{
-    max-width:1180px;
-    margin:0 auto;
-    padding:0 32px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:16px;
-  }
-  .au-topbar-in{
-    max-width:none;
-    margin:0;
-    padding:12px 0;
-    flex:0 0 auto;
-  }
-  .au-nav{
-    border-top:0;
-    padding:0;
-    gap:4px;
-    overflow:visible;
-  }
-  .au-nav a{
-    font-size:13.5px;
-    padding:6px 11px;
-  }
-}
 /* ============ BREAKPOINT DESKTOP (>= 768px) ============ */
 @media (min-width: 768px){
   body{font-size:18px}
@@ -1145,17 +1124,45 @@ a:hover{color:var(--gold-bright)}
   .au-prop-box{grid-template-columns:1.15fr 0.85fr;padding:34px 32px;gap:32px}
 
   .au-testi-featured{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-  .au-testi-card{grid-template-columns:1fr;align-items:start;padding:16px}
   .au-marquee-item{width:210px}
 
   .au-plans{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .au-plan{padding:32px 28px}
 
-  .au-team-card{grid-template-columns:1.1fr 0.9fr;padding:30px 32px;gap:32px}
+  .au-team-card{grid-template-columns:1.05fr 0.95fr;padding:30px 32px;gap:32px}
   .au-form-box{padding:40px 36px}
 
   .au-mobile-bar{display:none}
   .au-footer{padding:48px 24px 44px}
+}
+
+@media (min-width: 960px){
+  .au-sec{scroll-margin-top:80px}
+  .au-topbar-wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .au-topbar-in{
+    max-width:none;
+    margin:0;
+    padding:12px 0;
+    flex:0 0 auto;
+  }
+  .au-nav{
+    border-top:0;
+    padding:0;
+    gap:4px;
+    overflow:visible;
+  }
+  .au-nav a{
+    font-size:13.5px;
+    padding:6px 11px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -1171,7 +1178,7 @@ a:hover{color:var(--gold-bright)}
 <body>
 <div class="au-wrap">
 
-<!-- ============ HEADER ============ -->
+<!-- ============ HEADER CON MINI MENU ============ -->
 <header class="au-topbar">
   <div class="au-topbar-wrap">
     <div class="au-topbar-in">
@@ -1213,7 +1220,7 @@ a:hover{color:var(--gold-bright)}
           <a href="#accesso" class="au-cta au-scroll-cta" data-source="Hero — Ricevi l'accesso">
             Ricevi l'accesso →
           </a>
-          <!-- MODIFICA: aggiorna la durata reale del video (es. 3 min) -->
+          <!-- MODIFICA: aggiorna la durata reale del video -->
           <a href="#vsl" class="au-link-demo" id="demoJumpLink">
             ▶ Guarda la demo operativa (3 min)
           </a>
@@ -1228,8 +1235,12 @@ a:hover{color:var(--gold-bright)}
 
       <!-- VSL ORIZZONTALE 16:9 -->
       <div class="au-hero-vsl">
-        <!-- VSL ORIZZONTALE: sostituire anteprima + bottone con il player video reale (16:9) -->
         <div class="au-vsl-frame" id="vsl">
+          <!-- INCOLLA QUI IL LINK EMBED DEL VSL (es. YouTube Non in elenco: https://www.youtube.com/embed/TUO_ID_VIDEO?rel=0)
+               Quando lo inserisci, togli i commenti dall'iframe sotto ed elimina il blocco anteprima -->
+          <!--
+          <iframe src="https://www.youtube.com/embed/TUO_ID_VIDEO?rel=0" title="Demo operativa Aurum AI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          -->
           <img src="assets/vsl-anteprima.jpg" alt="Anteprima della demo operativa di Aurum AI" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
           <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,0.18),rgba(10,9,7,0.62))"></div>
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">
@@ -1244,7 +1255,7 @@ a:hover{color:var(--gold-bright)}
   </div>
 </section>
 
-<!-- ============ 2. PROVA (MYFXBOOK) ============ -->
+<!-- ============ 2. PROVA (MYFXBOOK - SENZA LINK ESTERNO) ============ -->
 <section id="prova" class="au-sec au-sec-alt">
   <div class="au-container">
     <div class="au-sec-head au-reveal">
@@ -1255,7 +1266,7 @@ a:hover{color:var(--gold-bright)}
       </p>
     </div>
 
-    <!-- MODIFICA: sostituisci i 4 valori fittizi con i dati reali di Myfxbook -->
+    <!-- MODIFICA: sostituisci i 4 valori con i dati reali -->
     <div class="au-kpi-grid au-reveal">
       <div class="au-kpi">
         <span class="au-kpi-val au-num is-green">+84,6%</span>
@@ -1290,13 +1301,7 @@ a:hover{color:var(--gold-bright)}
       </div>
     </div>
 
-    <div class="au-reveal" style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
-      <!-- MODIFICA: inserisci il tuo URL pubblico reale di Myfxbook -->
-      <a href="https://www.myfxbook.com/" target="_blank" rel="noopener" class="au-myfx-link">
-        Apri lo storico completo su Myfxbook →
-      </a>
-      <p style="margin:0;font-size:13px;color:#8A8170">I risultati passati non garantiscono quelli futuri.</p>
-    </div>
+    <p class="au-reveal" style="margin:0;text-align:center;font-size:13px;color:#8A8170">I risultati passati non garantiscono quelli futuri.</p>
   </div>
 </section>
 
@@ -1398,7 +1403,7 @@ a:hover{color:var(--gold-bright)}
     </div>
 
     <div class="au-diff-layout">
-      <!-- COFANETTO 3D AURUM AI (SENZA STRISCIA FINE GOLD 999.9 E SENZA TABELLA SPECIFICHE) -->
+      <!-- COFANETTO 3D AURUM AI -->
       <div class="au-diff-visual au-reveal">
         <div class="au-box-stage" id="aurumStage">
           <div class="au-box-glow" aria-hidden="true"></div>
@@ -1429,7 +1434,7 @@ a:hover{color:var(--gold-bright)}
               </div>
             </div>
 
-            <!-- RETRO PULITO (SENZA SPECIFICHE E SENZA PREZZI) -->
+            <!-- RETRO PULITO -->
             <div class="au-box-back">
               <div class="au-box-logo" style="width:94px;height:94px">
                 <img src="assets/logo-aurum-ai.jpg" alt="" aria-hidden="true" draggable="false" loading="lazy">
@@ -1520,7 +1525,7 @@ a:hover{color:var(--gold-bright)}
   </div>
 </section>
 
-<!-- ============ 6. TESTIMONIANZE (3 CARD FISSE + MARQUEE INFINITO) ============ -->
+<!-- ============ 6. TESTIMONIANZE (3 SOLO TESTUALI + CAROSELLO IMMAGINI IN BASSO) ============ -->
 <section id="testimonianze" class="au-sec au-sec-alt">
   <div class="au-container">
     <div class="au-sec-head au-reveal">
@@ -1528,53 +1533,55 @@ a:hover{color:var(--gold-bright)}
       <h2 class="au-h2 au-h">Chi lo usa <span style="color:#E2C06E">già</span></h2>
     </div>
 
-    <!-- MODIFICA: sostituisci frasi, nomi, città e tipologia (Licenza / Broker partner) con i dati reali -->
+    <!-- 3 TESTIMONIANZE SOLO TESTUALI -->
     <div class="au-testi-featured">
       <article class="au-card au-card-hover au-testi-card au-reveal">
-        <div class="au-shot">
-          <img src="assets/IMG_20261215_152904_813.jpg" alt="Screenshot operativo cliente Marco" loading="lazy">
-          <span class="au-blur-name" aria-hidden="true"></span>
-          <span class="au-blur-avatar" aria-hidden="true"></span>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span class="au-quote-mark" aria-hidden="true">“</span>
+          <p class="au-quote">Finalmente un software che mi fa dormire tranquillo: ogni operazione ha lo Stop Loss fisso e zero sorprese.</p>
         </div>
-        <div>
-          <p class="au-quote">"Finalmente un software che mi fa dormire tranquillo: ogni operazione ha lo Stop Loss fisso e zero sorprese."</p>
-          <p class="au-author"><strong>Marco R.</strong>, Milano · Licenza</p>
-        </div>
+        <p class="au-author"><strong>Marco R.</strong>, Milano · Licenza</p>
       </article>
 
       <article class="au-card au-card-hover au-testi-card au-reveal">
-        <div class="au-shot">
-          <img src="assets/IMG_20261215_152909_910.jpg" alt="Screenshot operativo cliente Davide" loading="lazy">
-          <span class="au-blur-name" aria-hidden="true"></span>
-          <span class="au-blur-avatar" aria-hidden="true"></span>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span class="au-quote-mark" aria-hidden="true">“</span>
+          <p class="au-quote">Ho iniziato con il Broker Partner per provarlo senza impegno: supporto rapidissimo e gestione molto pulita.</p>
         </div>
-        <div>
-          <p class="au-quote">"Ho iniziato con il Broker Partner per provarlo senza impegno: supporto rapidissimo e gestione molto pulita."</p>
-          <p class="au-author"><strong>Davide L.</strong>, Bologna · Broker partner</p>
-        </div>
+        <p class="au-author"><strong>Davide L.</strong>, Bologna · Broker partner</p>
       </article>
 
       <article class="au-card au-card-hover au-testi-card au-reveal">
-        <div class="au-shot">
-          <img src="assets/IMG_20261215_153334_695.jpg" alt="Screenshot operativo cliente Andrea" loading="lazy">
-          <span class="au-blur-name" aria-hidden="true"></span>
-          <span class="au-blur-avatar" aria-hidden="true"></span>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span class="au-quote-mark" aria-hidden="true">“</span>
+          <p class="au-quote">Installazione fatta insieme al tecnico in mezz'ora e gruppo privato davvero utile per confrontarsi ogni giorno.</p>
         </div>
-        <div>
-          <p class="au-quote">"Installazione fatta insieme al tecnico in mezz'ora e gruppo privato davvero utile per confrontarsi ogni giorno."</p>
-          <p class="au-author"><strong>Andrea P.</strong>, Torino · Licenza</p>
-        </div>
+        <p class="au-author"><strong>Andrea P.</strong>, Torino · Licenza</p>
       </article>
     </div>
   </div>
 
-  <!-- RIGA SCORREVOLE INFINITA IN CSS PURO (DUPLICAZIONE VIA JS SENZA SALTI) -->
+  <!-- CAROSELLO SCORREVOLE INFINITO CON TUTTE LE IMMAGINI -->
   <div class="au-marquee" id="testiMarquee" aria-label="Galleria scorrevole degli storici utenti">
     <div class="au-marquee-track" id="testiMarqueeTrack">
       <div class="au-marquee-group" id="testiMarqueeGroup">
         <div class="au-marquee-item">
           <div class="au-shot">
+            <img src="assets/IMG_20261215_152904_813.jpg" alt="Storico utente Aurum AI" loading="lazy">
+            <span class="au-blur-name" aria-hidden="true"></span>
+            <span class="au-blur-avatar" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="au-marquee-item">
+          <div class="au-shot">
             <img src="assets/IMG_20261215_152906_728.jpg" alt="Storico utente Aurum AI" loading="lazy">
+            <span class="au-blur-name" aria-hidden="true"></span>
+            <span class="au-blur-avatar" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="au-marquee-item">
+          <div class="au-shot">
+            <img src="assets/IMG_20261215_152909_910.jpg" alt="Storico utente Aurum AI" loading="lazy">
             <span class="au-blur-name" aria-hidden="true"></span>
             <span class="au-blur-avatar" aria-hidden="true"></span>
           </div>
@@ -1602,14 +1609,14 @@ a:hover{color:var(--gold-bright)}
         </div>
         <div class="au-marquee-item">
           <div class="au-shot">
-            <img src="assets/IMG_20261215_153352_417.jpg" alt="Storico utente Aurum AI" loading="lazy">
+            <img src="assets/IMG_20261215_153334_695.jpg" alt="Storico utente Aurum AI" loading="lazy">
             <span class="au-blur-name" aria-hidden="true"></span>
             <span class="au-blur-avatar" aria-hidden="true"></span>
           </div>
         </div>
         <div class="au-marquee-item">
           <div class="au-shot">
-            <img src="assets/IMG_20261215_152904_813.jpg" alt="Storico utente Aurum AI" loading="lazy">
+            <img src="assets/IMG_20261215_153352_417.jpg" alt="Storico utente Aurum AI" loading="lazy">
             <span class="au-blur-name" aria-hidden="true"></span>
             <span class="au-blur-avatar" aria-hidden="true"></span>
           </div>
@@ -1682,6 +1689,10 @@ a:hover{color:var(--gold-bright)}
           </li>
           <li>
             <span class="au-plan-chk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span>Parametri personalizzabili su misura in base alle tue esigenze</span>
+          </li>
+          <li>
+            <span class="au-plan-chk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
             <span>Installazione guidata 1-a-1</span>
           </li>
           <li>
@@ -1715,9 +1726,8 @@ a:hover{color:var(--gold-bright)}
           <span>Quanto devo depositare per iniziare?</span>
           <span class="au-faq-plus" aria-hidden="true">+</span>
         </summary>
-        <!-- MODIFICA: aggiorna l'importo minimo consigliato per Broker Partner -->
         <div class="au-faq-a">
-          Minimo consigliato per Broker Partner: 500€. Per la licenza dipende dal tuo conto o dalla tua challenge.
+          Minimo consigliato per Broker Partner: 250€. Per la licenza dipende dal tuo conto o dalla tua challenge.
         </div>
       </details>
 
@@ -1787,13 +1797,7 @@ a:hover{color:var(--gold-bright)}
         </p>
       </div>
       <div class="au-team-photo">
-        <img src="assets/team-thegoldfx.jpg" alt="Team di sviluppatori e trader TheGoldFX" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
-        <div style="position:relative;padding:20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px">
-          <span style="width:52px;height:52px;border-radius:14px;background:rgba(212,175,90,0.14);border:1px solid rgba(212,175,90,0.4);display:flex;align-items:center;justify-content:center">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-          </span>
-          <span class="au-h" style="font-size:18px;font-weight:700;color:#FFFFFF">TheGoldFX Dev &amp; Trading Team</span>
-        </div>
+        <img src="assets/IMG-20261216-WA0054.jpg" alt="Team di sviluppatori e trader TheGoldFX" loading="lazy">
       </div>
     </div>
 
