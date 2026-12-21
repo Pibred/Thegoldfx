@@ -1798,36 +1798,57 @@ a:hover{color:var(--gold-bright)}
       </div>
     </div>
 
-    <!-- FORM EMAIL FINALE (REDIRECT DIRETTO A TELEGRAM) -->
+    <!-- FORM EMAIL FINALE + SCHERMATA DI RINGRAZIAMENTO -->
     <div id="accesso" class="au-form-box au-reveal" style="scroll-margin-top:88px">
-      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:22px">
-        <p class="au-eyebrow">Accesso Diretto</p>
-        <h2 class="au-h2 au-h" style="font-size:clamp(25px,3.2vw,36px)">Guarda Aurum AI <span style="color:#E2C06E">dall'interno</span></h2>
-        <p style="margin:0;font-size:16px;color:#D6CCBA;max-width:46ch">
-          Lascia la tua email: ricevi il Briefing Operativo e l'accesso diretto al canale.
-        </p>
+      <div id="formContainer">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:22px">
+          <p class="au-eyebrow">Accesso Diretto</p>
+          <h2 class="au-h2 au-h" style="font-size:clamp(25px,3.2vw,36px)">Guarda Aurum AI <span style="color:#E2C06E">dall'interno</span></h2>
+          <p style="margin:0;font-size:16px;color:#D6CCBA;max-width:46ch">
+            Lascia la tua email: ricevi il Briefing Operativo e l'accesso diretto al canale.
+          </p>
+        </div>
+
+        <form id="leadForm" style="display:flex;flex-direction:column;gap:12px;max-width:460px;margin:0 auto" novalidate>
+          <input type="hidden" id="leadSource" name="source" value="Form Finale">
+          <label for="leadEmail" class="au-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">La tua email</label>
+          <input type="email" id="leadEmail" name="email" class="au-input" placeholder="Inserisci la tua email migliore..." required autocomplete="email">
+
+          <label class="au-consent">
+            <input type="checkbox" id="leadConsent" required style="margin-top:3px;accent-color:#E2C06E">
+            <span>Acconsento a ricevere il Briefing Operativo via email secondo la <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+          </label>
+
+          <p id="formError" style="display:none;margin:0;font-size:13px;font-weight:600;color:#EE9A84;text-align:left"></p>
+
+          <button type="submit" id="submitLeadBtn" class="au-cta" style="max-width:none">
+            Ricevi l'accesso →
+          </button>
+
+          <p style="margin:2px 0 0;font-size:13px;color:#A99F8D">
+            Niente spam. Una email, poi ci sentiamo su Telegram.
+          </p>
+        </form>
       </div>
 
-      <form id="leadForm" style="display:flex;flex-direction:column;gap:12px;max-width:460px;margin:0 auto" novalidate>
-        <input type="hidden" id="leadSource" name="source" value="Form Finale">
-        <label for="leadEmail" class="au-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">La tua email</label>
-        <input type="email" id="leadEmail" name="email" class="au-input" placeholder="Inserisci la tua email migliore..." required autocomplete="email">
-
-        <label class="au-consent">
-          <input type="checkbox" id="leadConsent" required style="margin-top:3px;accent-color:#E2C06E">
-          <span>Acconsento a ricevere il Briefing Operativo via email secondo la <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
-        </label>
-
-        <p id="formError" style="display:none;margin:0;font-size:13px;font-weight:600;color:#EE9A84;text-align:left"></p>
-
-        <button type="submit" id="submitLeadBtn" class="au-cta" style="max-width:none">
-          Ricevi l'accesso →
-        </button>
-
-        <p style="margin:2px 0 0;font-size:13px;color:#A99F8D">
-          Niente spam. Una email, poi ci sentiamo su Telegram.
+      <!-- THANK YOU SCREEN (VISIBILE DOPO INVIO EMAIL) -->
+      <div id="thankYouBox" style="display:none;flex-direction:column;align-items:center;text-align:center;gap:14px;max-width:520px;margin:0 auto;padding:10px 0">
+        <div style="width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(226,192,110,0.14);border:1px solid rgba(226,192,110,0.45)">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E2C06E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+        </div>
+        <p class="au-eyebrow" style="margin:0">Richiesta Confermata</p>
+        <h2 class="au-h2 au-h" style="margin:0;font-size:clamp(24px,3.2vw,34px)">Grazie! Il Briefing è stato <span style="color:#E2C06E">inviato</span></h2>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#D6CCBA">
+          Abbiamo spedito il Briefing Operativo all'indirizzo <strong id="tyEmail" style="color:#F3EDE1"></strong>
+          (se non lo vedi entro 2 minuti, controlla anche in Promozioni o Spam).
         </p>
-      </form>
+        <p id="tyCountdownText" style="margin:4px 0;font-size:15px;font-weight:600;color:#E2C06E">
+          Ti stiamo indirizzando al canale Telegram tra <span id="tyCountdown">3</span> secondi...
+        </p>
+        <button type="button" id="tyTelegramBtn" class="au-cta" style="max-width:380px;width:100%;margin-top:4px">
+          Entra subito nel Canale Telegram →
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -1842,8 +1863,8 @@ a:hover{color:var(--gold-bright)}
     </div>
     <nav aria-label="Link legali" style="display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px">
       <a href="terms.html" style="display:inline-flex;align-items:center;min-height:44px;color:#E9DDC2;text-decoration:none;font-size:14.5px">Termini e Condizioni</a>
-<a href="privacy-policy.html" style="display:inline-flex;align-items:center;min-height:44px;color:#E9DDC2;text-decoration:none;font-size:14.5px">Privacy Policy</a>
-<a href="cookie-policy.html" style="display:inline-flex;align-items:center;min-height:44px;color:#E9DDC2;text-decoration:none;font-size:14.5px">Cookie Policy</a>
+      <a href="privacy-policy.html" style="display:inline-flex;align-items:center;min-height:44px;color:#E9DDC2;text-decoration:none;font-size:14.5px">Privacy Policy</a>
+      <a href="cookie-policy.html" style="display:inline-flex;align-items:center;min-height:44px;color:#E9DDC2;text-decoration:none;font-size:14.5px">Cookie Policy</a>
     </nav>
     <p style="margin:0;font-size:13px;line-height:1.7;color:#A99F8D">Contenuto a finalità informativa, tecnologica ed educativa. L'operatività sui mercati finanziari comporta rischi elevati e può determinare la perdita parziale o totale del capitale investito. Le performance storiche non garantiscono in alcun modo risultati futuri. TheGoldFX sviluppa e fornisce strumenti software e non svolge attività di consulenza finanziaria personalizzata. Questo sito non fa parte del sito Facebook o di Meta Platforms, Inc., né è approvato in alcun modo da Meta.</p>
     <p style="margin:0;font-size:13.5px;font-weight:600;color:#E9DDC2">© 2026 TheGoldFX Software House. Tutti i diritti riservati.</p>
@@ -1862,7 +1883,7 @@ a:hover{color:var(--gold-bright)}
 <script>
 (function(){
   /* =========================================================
-     CONFIGURAZIONE LINK E WEBHOOK NETLIFY -> WIX
+     CONFIGURAZIONE LINK FALLBACK E WEBHOOK NETLIFY -> WIX
      ========================================================= */
   const DESTINATION_URL = "https://t.me/+wTn9pkhhiP02MWVk";
   const WEBHOOK_URL = "/.netlify/functions/wix-webhook";
@@ -2002,11 +2023,28 @@ a:hover{color:var(--gold-bright)}
     });
   });
 
-  /* 6. Invio Form -> Netlify Function -> Wix Webhook + Redirect diretto a Telegram */
+  /* 6. Invio Form -> Netlify Function -> Wix Webhook -> Thank You -> TG Tracker / Telegram */
   function formatSubmittedAt() {
     const d = new Date();
     const pad = (n) => String(n).padStart(2, '0');
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  let redirectInterval = null;
+  function goToTelegram() {
+    if (redirectInterval) {
+      clearInterval(redirectInterval);
+      redirectInterval = null;
+    }
+    if (
+      typeof window.lpRouting !== 'undefined' &&
+      typeof window.lpRouting.getRedirectUrl === 'function' &&
+      window.lpRouting.getRedirectUrl()
+    ) {
+      window.lpRouting.trigger();
+    } else {
+      window.location.href = DESTINATION_URL;
+    }
   }
 
   const leadForm = document.getElementById('leadForm');
@@ -2014,6 +2052,18 @@ a:hover{color:var(--gold-bright)}
   const leadConsent = document.getElementById('leadConsent');
   const formError = document.getElementById('formError');
   const submitLeadBtn = document.getElementById('submitLeadBtn');
+  const formContainer = document.getElementById('formContainer');
+  const thankYouBox = document.getElementById('thankYouBox');
+  const tyEmail = document.getElementById('tyEmail');
+  const tyCountdown = document.getElementById('tyCountdown');
+  const tyCountdownText = document.getElementById('tyCountdownText');
+  const tyTelegramBtn = document.getElementById('tyTelegramBtn');
+
+  if (tyTelegramBtn) {
+    tyTelegramBtn.addEventListener('click', () => {
+      goToTelegram();
+    });
+  }
 
   if (leadForm) {
     leadForm.addEventListener('submit', async (e) => {
@@ -2035,7 +2085,7 @@ a:hover{color:var(--gold-bright)}
       }
 
       submitLeadBtn.disabled = true;
-      submitLeadBtn.textContent = "Accesso in corso...";
+      submitLeadBtn.textContent = "Invio in corso...";
 
       const params = new URLSearchParams(window.location.search);
       const payload = {
@@ -2054,10 +2104,6 @@ a:hover{color:var(--gold-bright)}
         utm_term: params.get('utm_term') || ''
       };
 
-      if (typeof window.fbq === 'function') {
-        window.fbq('track', 'Lead', { content_name: leadSourceInput ? leadSourceInput.value : 'Form Finale' });
-      }
-
       const minDelay = new Promise((res) => setTimeout(res, 500));
       const maxTimeout = new Promise((res) => setTimeout(res, 1500));
       const sendRequest = fetch(WEBHOOK_URL, {
@@ -2068,7 +2114,24 @@ a:hover{color:var(--gold-bright)}
       }).catch(() => {});
 
       await Promise.all([minDelay, Promise.race([sendRequest, maxTimeout])]);
-      window.location.href = DESTINATION_URL;
+
+      /* Mostra la Thank You Screen */
+      if (tyEmail) tyEmail.textContent = emailVal;
+      if (formContainer) formContainer.style.display = 'none';
+      if (thankYouBox) thankYouBox.style.display = 'flex';
+
+      let secondsLeft = 3;
+      if (tyCountdown) tyCountdown.textContent = String(secondsLeft);
+
+      redirectInterval = setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft > 0) {
+          if (tyCountdown) tyCountdown.textContent = String(secondsLeft);
+        } else {
+          if (tyCountdownText) tyCountdownText.textContent = "Reindirizzamento in corso...";
+          goToTelegram();
+        }
+      }, 1000);
     });
   }
 })();
