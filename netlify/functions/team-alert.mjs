@@ -34,11 +34,11 @@ export default async (req) => {
   }
 
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TEAM_CHANNEL_ID || "-1005899204954";
+  const chatId = process.env.TEAM_CHANNEL_ID;
 
-  if (!botToken) {
-    console.error("TELEGRAM_BOT_TOKEN non configurato su Netlify");
-    return new Response("Missing TELEGRAM_BOT_TOKEN", { status: 500 });
+  if (!botToken || !chatId) {
+    console.error("TELEGRAM_BOT_TOKEN o TEAM_CHANNEL_ID non configurato su Netlify");
+    return new Response("Missing Telegram configuration", { status: 500 });
   }
 
   try {
