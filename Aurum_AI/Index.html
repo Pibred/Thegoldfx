@@ -2029,6 +2029,24 @@ a:hover{color:var(--gold-bright)}
     const pad = (n) => String(n).padStart(2, '0');
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
+  function getTgTrackerCid() {
+    try {
+      const d = new URLSearchParams(window.location.search).get("_d");
+      if (d) {
+        const base64 = d.replace(/-/g, "+").replace(/_/g, "/");
+        const padded = base64.padEnd(base64.length + (4 - (base64.length % 4)) % 4, "=");
+        const parsed = JSON.parse(atob(padded));
+        if (parsed.cid) {
+          sessionStorage.setItem("tg_cid", parsed.cid);
+          return parsed.cid;
+        }
+      }
+      return sessionStorage.getItem("tg_cid") || "";
+    } catch (e) {
+      return "";
+    }
+  }
+  getTgTrackerCid();
 
   let redirectInterval = null;
   function goToTelegram() {
@@ -2112,6 +2130,15 @@ a:hover{color:var(--gold-bright)}
         body: JSON.stringify(payload),
         keepalive: true
       }).catch(() => {});
+	  const tgCid = getTgTrackerCid();
+      if (tgCid && emailVal) {
+        fetch("/.netlify/functions/save-email", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ cid: tgCid, email: emailVal }),
+          keepalive: true
+        }).catch(() => {});
+      }
 
       await Promise.all([minDelay, Promise.race([sendRequest, maxTimeout])]);
 
