@@ -114,17 +114,32 @@ export default async (req) => {
       `• <b>Data/Ora:</b> ${escapeHtml(nowIT)}`,
     ];
 
+    const payload = {
+      chat_id: chatId,
+      text: lines.join("\n"),
+      parse_mode: "HTML",
+      disable_web_page_preview: true,
+    };
+
+    if (clickId && clickId.length <= 48) {
+      payload.reply_markup = {
+        inline_keyboard: [
+          [
+            {
+              text: "💰 SEGNA FTD",
+              callback_data: `ftd_ask:${clickId}`,
+            },
+          ],
+        ],
+      };
+    }
+
     const tgRes = await fetch(
       `https://api.telegram.org/bot${botToken}/sendMessage`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: lines.join("\n"),
-          parse_mode: "HTML",
-          disable_web_page_preview: true,
-        }),
+        body: JSON.stringify(payload),
       }
     );
 
